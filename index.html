@@ -12,13 +12,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Roboto,Arial,s
 nav{display:flex;gap:.5rem;justify-content:flex-end;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
 main{max-width:46rem;margin:auto;padding:1.5rem 1rem}
 h1{text-align:center;font-weight:500;font-size:2.4rem;margin:1.5rem 0}
-button,input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.6rem 1.2rem}
-button{cursor:pointer}
-button:hover,button:focus-visible{border-color:var(--blue)}
-.utama{background:var(--blue);color:var(--on);border-color:var(--blue)}
-input{width:100%;padding:.8rem 1.4rem;margin-bottom:1.5rem}
+button,input,a.tbl{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.6rem 1.2rem;text-decoration:none;display:inline-block;cursor:pointer}
+input{width:100%;margin-bottom:1.5rem;cursor:text}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem}
-.grid button,.opsi{border-radius:.75rem;text-align:left}
+.grid>*,.opsi{border-radius:.75rem;text-align:left}
 .opsi{display:block;width:100%;margin:.5rem 0}
 small{display:block;color:var(--mut)}
 progress{width:100%}
@@ -28,76 +25,45 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 </head>
 <body>
 <nav><button onclick="beranda()">Beranda</button><button onclick="catatan()">Catatan</button></nav>
-<main id="app"></main>
+<main id="app">Memuat...</main>
 <script>
-const DETIK=60;
-// Format soal: [pertanyaan, jawaban benar, pengecoh, pengecoh, pengecoh]
-const HARI=[
-{j:'TWK: Pancasila',m:['Pancasila adalah dasar negara dan termuat dalam Pembukaan UUD 1945 alinea keempat.','Urutan sila: Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan sosial.','Hari lahir Pancasila diperingati 1 Juni.'],s:[
-['Pancasila sebagai dasar negara disahkan pada','18 Agustus 1945','1 Juni 1945','22 Juni 1945','17 Agustus 1945'],
-['Musyawarah untuk mufakat mencerminkan sila ke','4','2','3','5'],
-['Lambang sila ketiga adalah','Pohon beringin','Bintang','Rantai','Kepala banteng'],
-['Hari lahir Pancasila diperingati setiap','1 Juni','1 Oktober','20 Mei','28 Oktober'],
-['Sikap tidak memaksakan agama kepada orang lain sesuai sila ke','1','3','4','5']]},
-{j:'TIU: Deret angka',m:['Cari selisih atau rasio antarsuku.','Jika selisih berubah, periksa selisih tingkat kedua.','Periksa juga pola berselang-seling.'],s:[
-['2, 5, 8, 11, ...','14','13','15','16'],
-['3, 6, 12, 24, ...','48','36','30','42'],
-['1, 4, 9, 16, ...','25','20','24','27'],
-['2, 3, 5, 8, 12, ...','17','16','18','15'],
-['5, 10, 7, 14, 11, ...','22','15','18','8']]},
-{j:'TKP: Pelayanan publik',m:['Utamakan kebutuhan masyarakat sesuai aturan.','Pilih tindakan yang proaktif, jujur, dan bertanggung jawab.','Hindari menunda atau melempar tugas.'],s:[
-['Warga bingung mengisi formulir saat antrean panjang. Anda','Membantu singkat atau meminta rekan mendampingi','Menyuruhnya membaca sendiri','Mengisikan tanpa bertanya','Memintanya datang besok'],
-['Anda menemukan kesalahan pada laporan yang sudah dikirim. Anda','Segera melapor dan memperbaikinya','Menunggu ada yang menegur','Diam saja','Menyalahkan rekan'],
-['Warga memberi uang sebagai tanda terima kasih. Anda','Menolak dengan sopan dan menjelaskan aturan','Menerima diam-diam','Menerima lalu membaginya','Menolak dengan marah'],
-['Rekan kesulitan memakai aplikasi baru. Anda','Mengajarinya setelah mengatur pekerjaan sendiri','Mengabaikannya','Mengerjakan semua tugasnya','Melaporkannya tidak mampu'],
-['Dua tugas mendesak datang bersamaan. Anda','Menentukan prioritas dan berkomunikasi dengan atasan','Memilih yang termudah saja','Menunda keduanya','Menyerahkan ke rekan tanpa izin']]},
-{j:'TWK: UUD 1945',m:['UUD 1945 disahkan 18 Agustus 1945 oleh PPKI.','UUD 1945 diamendemen empat kali pada 1999 sampai 2002.','MPR berwenang mengubah dan menetapkan UUD.'],s:[
-['Lembaga yang berwenang mengubah UUD adalah','MPR','DPR','Presiden','Mahkamah Konstitusi'],
-['UUD 1945 telah diamendemen sebanyak','4 kali','2 kali','3 kali','5 kali'],
-['Negara Indonesia adalah negara hukum, diatur dalam pasal','1 ayat 3','1 ayat 1','27 ayat 1','33 ayat 3'],
-['Pengujian undang-undang terhadap UUD dilakukan oleh','Mahkamah Konstitusi','Mahkamah Agung','Komisi Yudisial','DPR'],
-['Hak mendapat pendidikan diatur dalam pasal','31','29','30','34']]},
-{j:'TIU: Kemampuan verbal',m:['Sinonim berarti persamaan makna, antonim lawan makna.','Pada analogi, buat kalimat hubungan untuk pasangan pertama.','Terapkan hubungan yang sama pada pilihan.'],s:[
-['Sinonim EFISIEN','Berdaya guna','Boros','Lambat','Rumit'],
-['Antonim SEMENTARA','Permanen','Sebentar','Singkat','Darurat'],
-['Dokter : Rumah sakit = Guru : ...','Sekolah','Buku','Murid','Kapur'],
-['Sinonim KENDALA','Hambatan','Peluang','Tujuan','Bantuan'],
-['Haus : Minum = Lapar : ...','Makan','Nasi','Kenyang','Dapur']]},
-{j:'TWK: NKRI dan sejarah',m:['Budi Utomo berdiri pada 20 Mei 1908.','Sumpah Pemuda diikrarkan pada 28 Oktober 1928.','Proklamasi kemerdekaan dibacakan 17 Agustus 1945.'],s:[
-['Sumpah Pemuda diikrarkan pada tahun','1928','1908','1938','1945'],
-['Hari Kebangkitan Nasional merujuk pada berdirinya','Budi Utomo','Sarekat Islam','Indische Partij','PNI'],
-['Semboyan Bhinneka Tunggal Ika berasal dari kitab','Sutasoma','Negarakertagama','Pararaton','Arjunawiwaha'],
-['Teks proklamasi diketik oleh','Sayuti Melik','Sukarni','Achmad Soebardjo','B.M. Diah'],
-['Bentuk negara Indonesia menurut UUD 1945 adalah','Kesatuan','Serikat','Konfederasi','Monarki']]},
-{j:'TIU: Aritmetika',m:['Persen berarti per seratus.','Kecepatan = jarak dibagi waktu.','Rata-rata = jumlah data dibagi banyak data.'],s:[
-['25% dari 240 adalah','60','48','55','65'],
-['Jarak 150 km ditempuh 3 jam. Kecepatannya','50 km/jam','45 km/jam','60 km/jam','75 km/jam'],
-['Rata-rata 6, 8, dan 10 adalah','8','7','9','12'],
-['Harga 80.000 didiskon 15%. Harga bayar','68.000','65.000','72.000','12.000'],
-['4 pekerja selesai 6 hari. Untuk 8 pekerja perlu','3 hari','12 hari','4 hari','2 hari']]}
-];
+const DETIK=60,API='https://api.github.com/repos/reybsaragih/website-edukasi/contents/';
+const TOPIK={1:'TWK: Pancasila',2:'TWK: UUD 1945',3:'TWK: Bhinneka Tunggal Ika',4:'TWK: NKRI (1)',5:'TWK: NKRI (2)',6:'TWK: Sejarah (1)',7:'TWK: Sejarah (2)'};
 const app=document.getElementById('app');
-let timer;
+let HARI={},timer;
+// File dikenali dari "hari<angka>" pada namanya: PDF = materi, HTML = soal
+async function muat(){
+ try{
+  const r=await fetch(API);if(!r.ok)throw 0;
+  for(const f of await r.json()){
+   const m=f.name.match(/hari[_ -]*(\d+).*\.(pdf|html)$/i);if(!m)continue;
+   const h=HARI[+m[1]]||(HARI[+m[1]]={});h[m[2].toLowerCase()==='pdf'?'materi':'soal']=f.name}
+  beranda()
+ }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang halaman.</p>')}}
+function topik(n){return TOPIK[n]||(HARI[n].materi||HARI[n].soal).replace(/\.\w+$/,'').replace(/^.*?hari[_ -]*\d+[_ -]*/i,'').replace(/_+/g,' ')}
 function baca(){try{return JSON.parse(localStorage.getItem('cpns'))||[]}catch(e){return[]}}
 function catat(hari,aksi,hasil){const d=baca();d.unshift({t:new Date().toLocaleString('id-ID'),hari,aksi,hasil:hasil||'-'});try{localStorage.setItem('cpns',JSON.stringify(d.slice(0,200)))}catch(e){}}
 function tampil(h){clearInterval(timer);app.innerHTML=h;scrollTo(0,0)}
-function beranda(){
- tampil('<h1>Siap CPNS 2027</h1><input placeholder="Cari hari atau topik" aria-label="Cari" oninput="daftar(this.value)"><div class="grid" id="grid"></div>');daftar('')}
-function daftar(q){document.getElementById('grid').innerHTML=HARI.map((h,i)=>('hari '+(i+1)+' '+h.j).toLowerCase().includes(q.toLowerCase())?`<button onclick="folder(${i})">📁 Hari ${i+1}<small>${h.j}</small></button>`:'').join('')||'Tidak ditemukan.'}
-function folder(i){catat(i+1,'Buka folder');tampil(`<h2>Hari ${i+1}: ${HARI[i].j}</h2><div class="grid"><button onclick="materi(${i})">📄 Materi</button><button onclick="mulai(${i})">📝 Soal harian<small>${HARI[i].s.length} soal, ${DETIK} detik per soal</small></button></div>`)}
-function materi(i){catat(i+1,'Baca materi');tampil(`<h2>Materi hari ${i+1}</h2><ul>${HARI[i].m.map(x=>'<li>'+x+'</li>').join('')}</ul><button onclick="folder(${i})">Kembali</button> <button class="utama" onclick="mulai(${i})">Kerjakan soal</button>`)}
-function mulai(i){catat(i+1,'Mulai tes');soal(i,0,0,[])}
-function soal(i,n,benar,ulas){
- const s=HARI[i].s;
- if(n===s.length){const hasil=benar+' benar dari '+n;catat(i+1,'Selesai tes',hasil);tampil(`<h2>${hasil}</h2><p>Nilai latihan: ${Math.round(benar/n*100)}</p>${ulas.join('')}<button class="utama" onclick="beranda()">Pilih hari lain</button>`);return}
- const [t,kunci]=s[n],opsi=s[n].slice(1).sort(()=>Math.random()-.5);
- tampil(`<p>Soal ${n+1} dari ${s.length}. Sisa <b id="sisa">${DETIK}</b> detik</p><progress id="bar" max="${DETIK}" value="${DETIK}"></progress><h2>${t}</h2><div id="opsi"></div>`);
+function beranda(){tampil('<h1>Siap CPNS 2027</h1><input placeholder="Cari hari atau topik" aria-label="Cari" oninput="daftar(this.value)"><div class="grid" id="grid"></div>');daftar('')}
+function daftar(q){document.getElementById('grid').innerHTML=Object.keys(HARI).sort((a,b)=>a-b).filter(n=>('hari '+n+' '+topik(n)).toLowerCase().includes(q.toLowerCase())).map(n=>`<button onclick="folder(${n})">📁 Hari ${n}<small>${topik(n)}</small></button>`).join('')||'Belum ada file.'}
+function folder(n){const h=HARI[n];catat(n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat(${n},'Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="mulai(${n})">📝 Soal harian<small>${DETIK} detik per soal</small></button>`:'<span>Soal belum diunggah</span>'}</div>`)}
+async function mulai(n){
+ try{
+  const r=await fetch(encodeURIComponent(HARI[n].soal));if(!r.ok)throw 0;
+  const m=(await r.text()).match(/const Q\s*=\s*(\[[\s\S]*?\])\s*;\s*const L/);
+  const Q=new Function('return '+m[1])();
+  catat(n,'Mulai tes');soal(n,Q,0,0,[])
+ }catch(e){tampil('<p>Soal tidak bisa dibaca. Periksa format file latihan.</p>')}}
+function soal(n,Q,i,benar,ulas){
+ if(i===Q.length){const hasil=benar+' benar dari '+i;catat(n,'Selesai tes',hasil);tampil(`<h2>${hasil}</h2><p>Nilai latihan: ${Math.round(benar/i*100)}</p>${ulas.join('<hr>')}<p><button onclick="beranda()">Pilih hari lain</button></p>`);return}
+ const x=Q[i];
+ tampil(`<p>Soal ${i+1} dari ${Q.length}. Sisa <b id="sisa">${DETIK}</b> detik</p><progress id="bar" max="${DETIK}" value="${DETIK}"></progress><small>${x.s||''}</small><h3>${x.q}</h3><div id="opsi"></div>`);
  const akhir=Date.now()+DETIK*1000;
- const jawab=p=>{const ok=p===kunci;ulas.push(`<p><b>${t}</b><br><span class="${ok?'ok':'no'}">Jawaban Anda: ${p||'waktu habis'}</span><br>Kunci: ${kunci}</p>`);soal(i,n+1,benar+ok,ulas)};
- opsi.forEach(o=>{const b=document.createElement('button');b.className='opsi';b.textContent=o;b.onclick=()=>jawab(o);document.getElementById('opsi').append(b)});
- timer=setInterval(()=>{const r=Math.max(0,Math.ceil((akhir-Date.now())/1000));document.getElementById('sisa').textContent=r;document.getElementById('bar').value=r;if(!r)jawab('')},250)}
+ const jawab=j=>{const ok=j===x.a;ulas.push(`<p><b>${i+1}. ${x.q}</b><br><span class="${ok?'ok':'no'}">Jawaban Anda: ${j<0?'waktu habis':x.o[j]}</span><br>Kunci: ${x.o[x.a]}<small>${x.e||''}</small></p>`);soal(n,Q,i+1,benar+ok,ulas)};
+ x.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opsi';b.textContent='ABCDE'[j]+'. '+o;b.onclick=()=>jawab(j);document.getElementById('opsi').append(b)});
+ timer=setInterval(()=>{const s=Math.max(0,Math.ceil((akhir-Date.now())/1000));document.getElementById('sisa').textContent=s;document.getElementById('bar').value=s;if(!s)jawab(-1)},250)}
 function catatan(){const d=baca();tampil(`<h2>Catatan akses dan nilai</h2><p>Tersimpan hanya di browser ini.</p><div style="overflow-x:auto"><table><tr><th>Waktu</th><th>Hari</th><th>Aktivitas</th><th>Hasil</th></tr>${d.map(x=>`<tr><td>${x.t}</td><td>${x.hari}</td><td>${x.aksi}</td><td>${x.hasil}</td></tr>`).join('')}</table></div>${d.length?'':'<p>Belum ada catatan.</p>'}`)}
-beranda();
+muat();
 </script>
 </body>
 </html>

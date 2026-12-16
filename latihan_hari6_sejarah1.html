@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 1 — TWK Pancasila</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 6 — TWK: Sejarah (1)</h1>
+  <p class="sub">12 soal dari Paket 1, 2, 3, 4, 5, dan 10 buku. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/12</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Paket 1",
+"q": "Sejalan dengan perubahan politik pemerintah kolonial, Wahidin Sudirohusodo, yang sejak tahun 1901 menjadi redaktur majalah Retnodhumilah, melalui majalahnya mempropagandakan pentingnya ....",
+"o": [
+"pendidikan",
+"kesehatan",
+"koperasi",
+"politik",
+"militer"
+],
+"a": 0,
+"e": "Wahidin Sudirohusodo menyuarakan pentingnya pendidikan bagi kaum bumiputra. Gagasannya menjadi dasar berdirinya Budi Utomo."
+},
+{
+"s": "Paket 1",
+"q": "Pada tanggal 20 Mei 1908 di STOVIA, oleh pelajar-pelajar di sana, didirikan organisasi bernama Budi Utomo dengan ketuanya adalah ....",
+"o": [
+"Wahidin Sudirohusodo",
+"Suraji",
+"Gunawan Mangunkusumo",
+"Sutomo",
+"Pangeran Ario Noto Dirojo"
+],
+"a": 3,
+"e": "Menurut buku, Budi Utomo didirikan pelajar STOVIA pada 20 Mei 1908 dan Sutomo ditunjuk sebagai ketua. Wahidin adalah pelopor gagasannya, bukan ketuanya."
+},
+{
+"s": "Paket 2",
+"q": "Budi Utomo yang berdiri pada 20 Mei 1908 dipelopori oleh ....",
+"o": [
+"Moh. Yamin",
+"H. Samanhudi",
+"Dr. Douwes Dekker",
+"R.P. Sosrokartono",
+"Wahidin Sudirohusodo"
+],
+"a": 4,
+"e": "Pelopor Budi Utomo adalah Wahidin Sudirohusodo. Yamin mendirikan Gerindo, Samanhudi Sarekat Islam, Douwes Dekker Indische Partij, dan Sosrokartono Perhimpunan Indonesia."
+},
+{
+"s": "Paket 1",
+"q": "Ketua Indische Vereeniging, Nazir Datuk Pamuncak, menegaskan politik .... sebagai sendi perjuangan rakyat Indonesia.",
+"o": [
+"etis",
+"nonkoperasi",
+"divide et impera",
+"solidaritas",
+"swadaya"
+],
+"a": 1,
+"e": "Indische Vereeniging, kemudian Perhimpunan Indonesia, menegaskan politik nonkoperasi. Ideologi PI: kesatuan nasional, solidaritas, nonkoperasi, dan swadaya."
+},
+{
+"s": "Paket 1",
+"q": "Perkembangan Perhimpunan Indonesia menjadi organisasi politik terutama merupakan hasil usaha ....",
+"o": [
+"Sutomo",
+"Iwa Kusumasumantri",
+"Muhammad Hatta",
+"Nazir Datuk Pamuncak",
+"Sukiman Wiryosanjoyo"
+],
+"a": 2,
+"e": "Perhimpunan Indonesia menjadi organisasi politik terutama atas usaha Muhammad Hatta, dengan tiga tujuan: menyadarkan mahasiswa sebagai orang Indonesia, menghapus gambaran Indonesia buatan Belanda, dan mengembangkan ideologi yang kuat."
+},
+{
+"s": "Paket 10",
+"q": "Pada tahun 1913 Suwardi Suryaningrat alias Ki Hajar Dewantara, ketika menjalani pembuangan di Belanda, memberikan nama biro pers yang didirikannya dengan nama ....",
+"o": [
+"Indische Vereeniging",
+"Indonesische Vereeniging",
+"Perhimpunan Indonesia",
+"Indonesisch Persbureau",
+"Hindia Putera"
+],
+"a": 3,
+"e": "Nama biro persnya Indonesisch Persbureau. Organisasi mahasiswa: Indische Vereeniging, 1922 Indonesische Vereeniging, 1924 Perhimpunan Indonesia. Majalah Hindia Putera diganti Indonesia Merdeka pada 1922."
+},
+{
+"s": "Paket 4",
+"q": "Atas usaha Sukarno dan orang-orang yang tergabung dalam Algemene Studieclub, pada 4 Juli 1927 didirikan partai baru bernama ....",
+"o": [
+"Perserikatan Nasional Indonesia",
+"Budi Utomo",
+"Perhimpunan Indonesia",
+"Indische Partij",
+"Partai Demokrasi Indonesia Perjuangan"
+],
+"a": 0,
+"e": "PNI berdiri 4 Juli 1927 dan melaksanakan ideologi Perhimpunan Indonesia: kesatuan nasional, solidaritas, nonkoperasi, dan swadaya."
+},
+{
+"s": "Paket 4",
+"q": "Pergerakan nasional bukan hanya menjadi milik organisasi politik, tetapi kemudian menjadi milik para pelajar dan pemuda yang terhimpun ke dalam ....",
+"o": [
+"Taman Siswa",
+"Budi Utomo",
+"Tut Wuri Handayani",
+"Perhimpunan Indonesia",
+"Perhimpunan-Perhimpunan Pelajar Indonesia"
+],
+"a": 4,
+"e": "PPPI didirikan 1926, perkumpulan mahasiswa Recht Schoolgeschar dan STOVIA, untuk mewujudkan persatuan, menghilangkan sifat kedaerahan, dan mencapai Indonesia satu."
+},
+{
+"s": "Paket 10",
+"q": "Pada tanggal 27–28 Oktober 1928 diadakan Kongres Pemuda II di Jalan Kramat No. 106 Jakarta, dipimpin oleh ....",
+"o": [
+"Muhammad Yamin",
+"Sugondo Joyopuspito",
+"A.K. Gani",
+"Tjio Djien Kwie",
+"Wongsonegoro"
+],
+"a": 1,
+"e": "Kongres Pemuda II dipimpin Sugondo Joyopuspito dengan sekretaris Muhammad Yamin."
+},
+{
+"s": "Paket 3",
+"q": "BPUPKI membentuk panitia kecil yang disebut Panitia Sembilan. Berikut yang bukan anggota Panitia Sembilan adalah ....",
+"o": [
+"A.A. Maramis",
+"Muh. Yamin",
+"Supomo",
+"Ahmad Subarjo",
+"Abikusno"
+],
+"a": 2,
+"e": "Panitia Sembilan: Soekarno (ketua), Hatta, Yamin, Ahmad Soebarjo, A.A. Maramis, Abdulkahar Muzakkir, Wahid Hasyim, H. Agus Salim, dan Abikusno. Supomo tidak termasuk."
+},
+{
+"s": "Paket 5",
+"q": "Sebelum terjadinya Peristiwa Rengasdengklok, terjadi perbedaan pendapat antara kelompok pejuang senior dengan kelompok pemuda. Kelompok pejuang senior berpendapat bahwa ....",
+"o": [
+"proklamasi kemerdekaan harus dilaksanakan secepat mungkin tanpa menunggu rapat PPKI yang dibentuk Jepang",
+"proklamasi dapat dilakukan jika keadaan sudah kondusif",
+"proklamasi harus menunggu hasil perang Jepang dan Amerika Serikat",
+"proklamasi kemerdekaan harus dipersiapkan secara matang dan harus dibicarakan dalam rapat PPKI",
+"tidak dapat dilakukan proklamasi dengan tergesa-gesa karena akan membahayakan"
+],
+"a": 3,
+"e": "Golongan senior (Soekarno dan Hatta) ingin proklamasi dipersiapkan matang dan dibahas dalam rapat PPKI. Golongan muda (Syahrir dan Chaerul Saleh) ingin secepatnya tanpa menunggu PPKI bentukan Jepang."
+},
+{
+"s": "Paket 3",
+"q": "Soekarno-Hatta diamankan ke Rengasdengklok atas hasil rapat pemuda yang diselenggarakan di ....",
+"o": [
+"Lembaga Bakteriologi",
+"Asrama Baperpi",
+"Lapangan Ikada",
+"Gedung Rengasdengklok",
+"Markas besar kompi PETA"
+],
+"a": 1,
+"e": "Jawaban buku: setelah Jepang menyerah (15 Agustus 1945), pemuda rapat di Laboratorium Mikrologi, lalu di Asrama Baperpi mereka sepakat menjauhkan Soekarno-Hatta dari pengaruh Jepang ke Rengasdengklok."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Sejarah (1) sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 6, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 1 — TWK Pancasila</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 4 — TWK: NKRI (1)</h1>
+  <p class="sub">12 soal dari Paket 1, 2, 4, 5, 6, 8, 9, dan 10 buku. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/12</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Paket 1",
+"q": "Kekuasaan tidak berasal dari kekuasaan lain yang lebih tinggi adalah pengertian dari sifat kedaulatan ....",
+"o": [
+"abadi",
+"tunggal",
+"tidak terbatas",
+"asli",
+"terbatas"
+],
+"a": 3,
+"e": "Sifat kedaulatan menurut Jean Bodin: asli (tidak berasal dari kekuasaan lain yang lebih tinggi), abadi, tunggal, dan tidak terbatas."
+},
+{
+"s": "Paket 2",
+"q": "UUD 1945 sebelum diamendemen menegaskan bahwa kedaulatan di tangan rakyat dan dilakukan sepenuhnya oleh ....",
+"o": [
+"Mahkamah Agung",
+"Majelis Permusyawaratan Rakyat",
+"Perdana Menteri",
+"Presiden",
+"Dewan Perwakilan Rakyat"
+],
+"a": 1,
+"e": "Sebelum amendemen, Pasal 1 ayat (2) menyatakan kedaulatan di tangan rakyat dan dilakukan sepenuhnya oleh MPR. Setelah amendemen, kedaulatan dilaksanakan menurut UUD."
+},
+{
+"s": "Paket 9",
+"q": "Asas trias politica dalam sistem ketatanegaraan adalah ....",
+"o": [
+"sistem pemerintahan yang membagi kekuasaan dalam tiga lembaga, yaitu legislatif, eksekutif, dan yudikatif",
+"sistem pemerintahan berdasarkan monarki",
+"sistem pemerintahan yang dipimpin oleh diktator",
+"sistem pemerintahan berdasarkan paham liberalisme",
+"sistem pemerintahan berdasarkan nasionalis, agama, dan komunis"
+],
+"a": 0,
+"e": "Trias politika (gagasan Montesquieu) membagi kekuasaan menjadi legislatif, eksekutif, dan yudikatif untuk menghindari penyalahgunaan kekuasaan dan menciptakan check and balances."
+},
+{
+"s": "Paket 6",
+"q": "Negara yang menggunakan sistem pemerintahan presidensial adalah ....",
+"o": [
+"Vietnam",
+"Inggris",
+"Indonesia",
+"Jepang",
+"Korea Utara"
+],
+"a": 2,
+"e": "Sistem presidensial dianut antara lain Indonesia, Amerika Serikat, dan Filipina. Vietnam dan Korea Utara berpemerintahan komunis, sedangkan Inggris dan Jepang parlementer."
+},
+{
+"s": "Paket 10",
+"q": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar termuat dalam pasal ....",
+"o": [
+"1 ayat 2",
+"1 ayat 3",
+"4 ayat 1",
+"17 ayat 1",
+"20 ayat 1"
+],
+"a": 0,
+"e": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD tercantum dalam Pasal 1 ayat (2). Pasal 1 ayat (3) memuat negara hukum."
+},
+{
+"s": "Paket 6",
+"q": "Fungsi DPR diatur dalam UUD 1945 pasal ....",
+"o": [
+"11 ayat 2",
+"14 ayat 1",
+"20A ayat 1",
+"20A ayat 2",
+"22E ayat 1"
+],
+"a": 2,
+"e": "Pasal 20A ayat 1: DPR memiliki fungsi legislasi, anggaran, dan pengawasan."
+},
+{
+"s": "Paket 8",
+"q": "Di bawah ini yang bukan merupakan tugas dan wewenang DPR adalah ....",
+"o": [
+"membentuk undang-undang",
+"menguji undang-undang terhadap UUD 1945",
+"menetapkan APBN bersama Presiden",
+"memberikan persetujuan calon hakim agung yang diusulkan Komisi Yudisial",
+"menetapkan UU bersama dengan presiden"
+],
+"a": 1,
+"e": "Menguji undang-undang terhadap UUD 1945 adalah wewenang Mahkamah Konstitusi, bukan DPR."
+},
+{
+"s": "Paket 4",
+"q": "Berdasarkan UUD 1945, setiap pemberian amnesti dan abolisi, pengangkatan dan penerimaan duta, serta pernyataan perang harus disetujui oleh ....",
+"o": [
+"menteri pertahanan",
+"panglima TNI",
+"panglima Polri",
+"menteri hukum dan HAM",
+"DPR"
+],
+"a": 4,
+"e": "Selain setiap UU, APBN, dan perjanjian luar negeri, pemberian amnesti dan abolisi, pengangkatan dan penerimaan duta, serta pernyataan perang harus disetujui DPR."
+},
+{
+"s": "Paket 10",
+"q": "Produk bersama antara DPR dan presiden untuk melaksanakan UUD 1945 dan Ketetapan MPR adalah ....",
+"o": [
+"UUD 1945",
+"Ketetapan MPR",
+"Undang-Undang",
+"Peraturan Daerah",
+"Peraturan Pemerintah"
+],
+"a": 2,
+"e": "Produk bersama DPR dan presiden untuk melaksanakan UUD 1945 dan Tap MPR adalah Undang-Undang (UU)."
+},
+{
+"s": "Paket 10",
+"q": "Lembaga negara yang baru ada setelah amandemen UUD 1945 adalah sebagai berikut, kecuali ....",
+"o": [
+"BPK",
+"KPU",
+"Mahkamah Konstitusi",
+"DPR",
+"DPD"
+],
+"a": 3,
+"e": "Lembaga baru setelah amendemen: DPD, Mahkamah Konstitusi, Komisi Yudisial, dan KPU. DPR sudah ada sebelumnya."
+},
+{
+"s": "Paket 10",
+"q": "Lembaga-lembaga independen yang dasar pembentukannya diatur dalam UUD 1945 adalah sebagai berikut, kecuali ....",
+"o": [
+"KPU",
+"TNI dan Polri",
+"Bank Indonesia",
+"Kejaksaan Agung",
+"Komnas HAM"
+],
+"a": 4,
+"e": "Lembaga independen yang dasar pembentukannya diatur UUD 1945: KPU, TNI dan Polri, Bank Indonesia, dan Kejaksaan Agung. Komnas HAM tidak termasuk."
+},
+{
+"s": "Paket 5",
+"q": "Pengadilan kasasi merupakan fungsi dari pengadilan tinggi ....",
+"o": [
+"Mahkamah Konstitusi",
+"MPR",
+"Komisi Yudisial",
+"Mahkamah Agung",
+"DPR"
+],
+"a": 3,
+"e": "Pengadilan banding dan kasasi merupakan wewenang Mahkamah Agung (Pasal 24A UUD 1945)."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi NKRI (1) sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 4, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

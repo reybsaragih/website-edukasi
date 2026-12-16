@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 1 — TWK Pancasila</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 5 — TWK: NKRI (2)</h1>
+  <p class="sub">6 soal dari Paket 2, 4, 5, 6, 8, dan 9 buku. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/6</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Paket 5",
+"q": "Undang-Undang RI No. 26 Tahun 2000 mengatur tentang ....",
+"o": [
+"pengadilan Hak Asasi Manusia",
+"tindak pidana pencucian uang",
+"peradilan militer",
+"tindak pidana korupsi",
+"penyelenggaraan negara yang bersih dari KKN"
+],
+"a": 0,
+"e": "UU No. 26 Tahun 2000 mengatur Pengadilan Hak Asasi Manusia di Indonesia."
+},
+{
+"s": "Paket 8",
+"q": "Undang-Undang No. 39 Tahun 1999 mengatur tentang perlindungan ....",
+"o": [
+"hak-hak anak",
+"Tenaga Kerja Indonesia",
+"lingkungan hidup",
+"Hak Asasi Manusia",
+"buruh"
+],
+"a": 3,
+"e": "UU No. 39 Tahun 1999 adalah undang-undang tentang Hak Asasi Manusia."
+},
+{
+"s": "Paket 6",
+"q": "Tata urutan sumber hukum di Indonesia diatur dalam ....",
+"o": [
+"Pembukaan UUD 1945 alinea keempat",
+"TAP MPRS No. XX/MPRS/1966",
+"Peraturan Pemerintah Nomor 17 Tahun 2012",
+"Penetapan Presiden Nomor 2 Tahun 1964",
+"Undang-Undang No. 10/2004 tentang Pembentukan Peraturan Perundang-undangan"
+],
+"a": 4,
+"e": "Jawaban buku: UU tentang Pembentukan Peraturan Perundang-undangan, yang menata urutan dari UUD 1945, lalu UU/Perppu, PP, hingga Perda. Buku menulis UU No. 10/2004, sedangkan pembahasan Paket 9 menyebut UU No. 12 Tahun 2011 yang berlaku sekarang. Pegang isinya: undang-undang tentang pembentukan peraturan perundang-undangan."
+},
+{
+"s": "Paket 9",
+"q": "Dalam sistem ketatanegaraan Indonesia, peraturan perundang-undangan yang menjadi dasar hukum tertinggi adalah ....",
+"o": [
+"Peraturan Presiden",
+"Undang-Undang Dasar 1945",
+"Undang-Undang",
+"Doktrin",
+"Pancasila"
+],
+"a": 1,
+"e": "UUD 1945 adalah dasar hukum tertinggi Indonesia, sebagaimana diatur dalam undang-undang tentang pembentukan peraturan perundang-undangan."
+},
+{
+"s": "Paket 2",
+"q": "Asas dalam negara hukum yang mengutamakan landasan peraturan perundang-undangan, kepatutan, dan keadilan dalam setiap kebijakan penyelenggaraan negara disebut asas ....",
+"o": [
+"akuntabilitas",
+"profesionalitas",
+"kepastian hukum",
+"proporsionalitas",
+"tertib penyelenggaraan negara"
+],
+"a": 2,
+"e": "Asas kepastian hukum mengutamakan landasan peraturan perundang-undangan, kepatutan, dan keadilan, serta menghormati hak yang telah diperoleh seseorang berdasarkan keputusan pejabat administrasi negara."
+},
+{
+"s": "Paket 4",
+"q": "Ciri-ciri negara berdasarkan hukum dalam arti materiil adalah sebagai berikut, kecuali ....",
+"o": [
+"adanya pembagian kekuasaan dalam negara",
+"diakuinya HAM dan dituangkannya dalam konstitusi dan peraturan perundang-undangan",
+"adanya dasar hukum bagi kekuasaan pemerintahan",
+"negara melindungi seluruh warga dan seluruh tumpah darah",
+"adanya peradilan yang bebas dan merdeka serta tidak memihak"
+],
+"a": 3,
+"e": "Ciri negara hukum materiil: pembagian kekuasaan, HAM dituangkan dalam konstitusi dan perundang-undangan, dasar hukum bagi kekuasaan pemerintahan (asas legalitas), peradilan bebas, dan persamaan kedudukan warga. Melindungi seluruh warga dan tumpah darah adalah ciri negara hukum dalam arti formil."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi NKRI (2) sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 5, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

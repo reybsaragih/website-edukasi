@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 1 — TWK Pancasila</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 3 — TWK: Bhinneka Tunggal Ika</h1>
+  <p class="sub">6 soal dari Paket 2, 8, 9, dan 10 buku. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/6</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Paket 2",
+"q": "Membina persatuan dan kesatuan dihubungkan dengan semboyan Bhineka Tunggal Ika yang mengandung makna bahwa ....",
+"o": [
+"dalam bergaul harus dapat menyesuaikan diri",
+"kebudayaan daerah harus terus dilestarikan",
+"dalam pergaulan tidak boleh membedakan suku",
+"kebudayaan masyarakat tidak tergantikan budaya lain",
+"keanekaragaman tak mungkin dipersatukan"
+],
+"a": 2,
+"e": "Secara harfiah Bhinneka Tunggal Ika berarti \"Beraneka Satu Itu\": meski berbeda-beda, bangsa Indonesia tetap satu kesatuan. Karena terdiri atas beragam budaya, bahasa, ras, suku, agama, dan kepercayaan, dalam membina persatuan tidak boleh membedakan suku."
+},
+{
+"s": "Paket 9",
+"q": "Bhinneka Tunggal Ika yang menjadi semboyan bangsa Indonesia berasal dari kitab ....",
+"o": [
+"Sutasoma",
+"Negarakertagama",
+"Pararaton",
+"Babad Tanah Jawi",
+"Arjunawiwaha"
+],
+"a": 0,
+"e": "Kata-kata Bhinneka Tunggal Ika terdapat dalam kitab Sutasoma karya Mpu Tantular."
+},
+{
+"s": "Paket 2",
+"q": "Dalam kitab Sutasoma, istilah Pancasila diartikan sebagai pelaksanaan kesusilaan yang lima (Pancasila Krama), yang isinya sebagai berikut, kecuali ....",
+"o": [
+"tidak boleh melakukan kekerasan",
+"tidak boleh mencuri",
+"tidak boleh berbohong",
+"tidak boleh marah",
+"tidak boleh mabuk minuman keras"
+],
+"a": 3,
+"e": "Pancasila Krama: tidak boleh melakukan kekerasan, mencuri, berwatak dengki, berbohong, dan mabuk minuman keras. \"Tidak boleh marah\" tidak termasuk."
+},
+{
+"s": "Paket 2",
+"q": "Hal penting yang perlu diperhatikan dalam pelaksanaan otonomi daerah adalah ....",
+"o": [
+"optimalisasi pemanfaatan kekayaan daerah",
+"pelestarian nilai-nilai tradisional di daerah",
+"perencanaan terpadu pembangunan di daerah",
+"kukuhnya persatuan dan kesatuan bangsa",
+"kebebasan dalam memerintah"
+],
+"a": 3,
+"e": "Pemerintah daerah dalam UUD 1945 lahir untuk menampung semangat otonomi demi kesejahteraan daerah. Otonomi daerah adalah solusi untuk menjaga persatuan dan kesatuan Indonesia."
+},
+{
+"s": "Paket 8",
+"q": "Persatuan dan kesatuan dalam arti ideologi, ekonomi, politik, sosial, budaya, dan keamanan adalah salah satu nilai Pancasila yang terkandung dalam sila ....",
+"o": [
+"pertama",
+"kedua",
+"ketiga",
+"keempat",
+"kelima"
+],
+"a": 2,
+"e": "Sila ketiga, Persatuan Indonesia, dimaknai sebagai alat pemersatu bangsa di bidang ekonomi, sosial, dan budaya, dengan kepentingan rakyat di atas kepentingan golongan."
+},
+{
+"s": "Paket 10",
+"q": "Tidak membedakan suku bangsa dan agama dalam bernegara merupakan pengamalan nilai Pancasila sila ke- ....",
+"o": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"a": 1,
+"e": "Sila ke-2 (Kemanusiaan yang Adil dan Beradab) menuntut perlakuan yang sama tanpa membedakan suku bangsa dan agama."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Bhinneka sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 3, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

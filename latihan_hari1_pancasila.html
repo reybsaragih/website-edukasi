@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 1 — TWK Pancasila</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 1 — TWK: Pancasila</h1>
+  <p class="sub">15 soal dari Paket 1, 5, 7, 9, dan 10 buku. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/15</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{s:"Paket 1 no. 1",q:"Pancasila disahkan oleh PPKI sebagai dasar filsafat negara Republik Indonesia pada tanggal ....",o:["15 Agustus 1945","17 Agustus 1945","18 Agustus 1945","22 Juni 1945","26 Juni 1945"],a:2,e:"Sehari setelah proklamasi, 18 Agustus 1945, sidang resmi PPKI membahas, menyempurnakan, dan mengesahkan Pancasila sebagai dasar filsafat negara. Tanggal 22 Juni adalah Piagam Jakarta."},
+{s:"Paket 1 no. 2",q:"Pancasila sebagai dasar negara pada hakikatnya telah menjadikan bangsa Indonesia ber-Pancasila dalam tiga prakara atau tiga asas, yaitu ....",o:["ketuhanan, kemanusiaan, persatuan","kemanusiaan, persatuan, kerakyatan","persatuan, kerakyatan, keadilan","kerakyatan, keadilan, kebudayaan","kebudayaan, religius, kenegaraan"],a:4,e:"Tiga asas: kebudayaan (adat dan budaya sudah dimiliki bangsa), religius (toleransi beragama berakar kuat), dan kenegaraan (Pancasila jati diri bangsa sekaligus dasar negara)."},
+{s:"Paket 1 no. 3",q:"Ideologi adalah kumpulan gagasan, ide, keyakinan, dan kepercayaan yang bersifat sistematis dan mengarahkan tingkah laku manusia dalam berbagai bidang kehidupan. Pancasila termasuk ideologi terbuka karena ....",o:["nilai-nilai dan cita-cita dihasilkan dari pemikiran individu atau kelompok yang berkuasa dan masyarakatnya berkorban demi ideologinya","menolak reformasi","masyarakat harus taat kepada ideologi elite penguasa","penguasa bertanggung jawab pada masyarakat sebagai pengemban amanat rakyat","totaliter"],a:3,e:"Ciri ideologi terbuka: nilai dan cita-cita digali dari adat, budaya, dan religi masyarakatnya; menerima reformasi; penguasa bertanggung jawab kepada rakyat sebagai pengemban amanat."},
+{s:"Paket 1 no. 4",q:"Pancasila sebagai ideologi tidak bersifat kaku dan tertutup, namun reformatif, dinamis, dan terbuka. Hal ini dimaksudkan bahwa ideologi Pancasila bersifat ....",o:["aktual, statis, dan antisipatif","aktual, dinamis, dan antisipatif","faktual, statis, dan pragmatis","faktual, dinamis, dan preventif","aktual, statis, dan responsif"],a:1,e:"Ideologi Pancasila aktual, dinamis, dan antisipatif. Keterbukaannya bukan mengubah nilai dasar, tetapi mengonkretkannya agar mampu memecahkan masalah aktual."},
+{s:"Paket 1 no. 5",q:"Ideologi Pancasila berdasar pada hakikat kodrat manusia sebagai makhluk individu dan makhluk sosial, sehingga mengakui kebebasan hak-hak masyarakat. Kebebasan manusia dalam rangka demokrasi tidak melampaui hakikat nilai-nilai ....",o:["ketuhanan","kemanusiaan","persatuan","kerakyatan","keadilan"],a:0,e:"Manusia berkodrat sebagai makhluk pribadi dan makhluk Tuhan YME, sehingga nilai ketuhanan menjiwai kehidupan bernegara. Kebebasan tidak boleh melampaui nilai ketuhanan."},
+{s:"Paket 7 no. 2",q:"Yang bukan fungsi dan kedudukan Pancasila bagi bangsa Indonesia adalah ....",o:["dasar negara","kepribadian bangsa","pandangan hidup (way of life)","dasar hukum","Perjanjian Luhur"],a:3,e:"Fungsi dan kedudukan Pancasila: dasar negara, kepribadian bangsa, pandangan hidup, cita-cita dan tujuan, serta perjanjian luhur. \"Dasar hukum\" tidak termasuk."},
+{s:"Paket 7 no. 3",q:"Memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa merupakan pengamalan Pancasila sila ....",o:["kesatu","kedua","ketiga","keempat","kelima"],a:1,e:"Sila 2 (Kemanusiaan yang Adil dan Beradab) mengajarkan memperlakukan manusia sesuai harkat dan martabatnya, tanpa memandang agama, derajat, ras, atau golongan."},
+{s:"Paket 7 no. 4",q:"Pancasila ditetapkan sebagai dasar negara pada ....",o:["1 Juni 1945","6 Juni 1945","10 Juli 1945","17 Juli 1945","18 Agustus 1945"],a:4,e:"Sidang I PPKI pada 18 Agustus 1945 menetapkan Pancasila sebagai dasar negara. Tanggal 1 Juni 1945 adalah pidato Soekarno (Hari Lahir Pancasila), bukan penetapan."},
+{s:"Paket 9 no. 1",q:"Perhatikan rumusan berikut: (1) Kebangsaan, (2) Internasionalisme, (3) Mufakat, (4) Kesejahteraan, (5) Ketuhanan. Lima rumusan Pancasila di atas dikemukakan oleh ....",o:["Soepomo","Soekarno","Muhammad Yamin","Mohammad Hatta","Achmad Soebardjo"],a:1,e:"Dalam pidato 1 Juni 1945 yang sekaligus memperkenalkan istilah \"Pancasila\", Soekarno mengusulkan lima dasar tersebut."},
+{s:"Paket 9 no. 2",q:"Tanggal 1 Juni diperingati sebagai hari ....",o:["Kelahiran Pancasila","Kelahiran UUD 1945","Kebangkitan nasional","Pendidikan nasional","Sumpah Pemuda"],a:0,e:"Pada 1 Juni 1945 berlangsung sidang BPUPKI untuk menentukan dasar negara. Tanggal ini diperingati sebagai Hari Lahir Pancasila."},
+{s:"Paket 9 no. 3",q:"Dokumen penetapan Pancasila sebagai dasar negara terdapat pada dokumen berikut, kecuali ....",o:["Pembukaan UUD 1945","Mukadimah Konstitusi Republik Indonesia Serikat","Mukadimah UUDS 1950","Konstitusi RIS","Sidang PPKI 22 Agustus 1945"],a:4,e:"Sidang PPKI 22 Agustus 1945 memutuskan pembentukan BKR, PNI, dan KNI, bukan penetapan dasar negara."},
+{s:"Paket 9 no. 4",q:"Perbuatan berikut yang sesuai dengan pengamalan sila ketiga Pancasila adalah ....",o:["menjaga persatuan dan kesatuan bangsa","menjalankan kewajiban agama sesuai dengan agama yang dianut","melaksanakan musyawarah dan mufakat","perlakuan yang adil bagi seluruh rakyat Indonesia","mengembangkan sikap saling mencintai sesama manusia"],a:0,e:"Sila 3 adalah Persatuan Indonesia, jadi yang sesuai adalah menjaga persatuan dan kesatuan. Pilihan B = sila 1, C = sila 4, D = sila 5, E = sila 2."},
+{s:"Paket 10 no. 3",q:"Sila pertama, Ketuhanan Yang Maha Esa, sebagaimana terdapat dalam Pembukaan UUD 1945 memberikan sifat yang khas kepada negara kebangsaan Indonesia, yaitu ....",o:["merupakan negara sekuler","merupakan negara agama","bukan merupakan negara sekuler maupun negara agama","merupakan negara agraris","merupakan negara maritim"],a:2,e:"Indonesia bukan negara sekuler (yang memisahkan agama dari negara) dan juga bukan negara agama (yang berdasar agama tertentu)."},
+{s:"Paket 10 no. 4",q:"Tiga tokoh yang berpidato dalam sidang BPUPKI tanggal 29 Mei – 1 Juni 1945 adalah ....",o:["Soepomo, Soekarno, dan Hatta","Soepomo, Soekarno, dan Moh. Yamin","Soekarno, Moh. Yamin, dan Hatta","Soekarno, Moh. Yamin, dan Syahrir","Soekarno, Hatta, dan Achmad Soebardjo"],a:1,e:"Yamin (29 Mei), Soepomo (31 Mei), dan Soekarno (1 Juni)."},
+{s:"Paket 5 no. 4",q:"Ekaprasetya Pancakarsa adalah Pedoman Penghayatan dan Pengamalan Pancasila (P4) berdasarkan Ketetapan MPR Nomor II/MPR/1978, ditetapkan pada ....",o:["20 Maret 1978","21 Maret 1978","22 Maret 1978","23 Maret 1988","20 Maret 1988"],a:2,e:"P4 atau Ekaprasetya Pancakarsa ditetapkan melalui Tap MPR No. II/MPR/1978 pada 22 Maret 1978."}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Pancasila sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 1, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Hari 2 — TWK UUD 1945</title>
+<meta name="claude:search" content="Kuis latihan soal TWK tentang UUD 1945 (sejarah pengesahan, enam periode konstitusi, amendemen) berisi 15 soal pilihan ganda dengan pembahasan. Peserta mengisi nama lalu mengerjakan; pemilik halaman melihat rekap waktu dibuka, jumlah benar dan salah, serta lama pengerjaan. Tampilan gelap.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again,button.go{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em;font-family:inherit}
+input.nm{width:100%;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:10px 12px;color:#e8e8f0;font-size:1em;font-family:inherit;margin:8px 0 12px}
+.note{font-size:.78em;color:#9ca3af;margin-top:10px}
+.own{background:#1e1b4b;border:1px solid #4f46e5;border-radius:10px;padding:8px 12px;font-size:.82em;color:#c7d2fe;margin-bottom:12px;text-align:center}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.82em;min-width:560px}
+th,td{border-bottom:1px solid #2d2d44;padding:6px 8px;text-align:left;white-space:nowrap}
+th{color:#a78bfa}
+td.g{color:#6ee7b7}td.r{color:#fca5a5}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 2 — TWK: UUD 1945</h1>
+  <p class="sub">15 soal acak dari Teori Hari 2 (UUD 1945). Urutan soal dan pilihan jawaban diacak tiap kali mulai.</p>
+
+  <div id="own" class="own" style="display:none"></div>
+
+  <div id="rekap" class="card" style="display:none">
+    <b style="color:#a78bfa">Rekap pengerjaan</b>
+    <div class="sum" id="sum"></div>
+    <div id="rekapMsg" class="note">Memuat data…</div>
+    <div class="tbl"><table id="tbl" style="display:none"><thead><tr><th>Nama</th><th>Dibuka</th><th>Status</th><th>Dijawab</th><th>Benar</th><th>Salah</th><th>Durasi</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+
+  <div id="gate" class="card">
+    <b>Sebelum mulai</b>
+    <input class="nm" id="nama" maxlength="60" placeholder="Tulis nama Anda" autocomplete="name">
+    <button class="go" id="goBtn">Mulai mengerjakan</button>
+    <p class="note" id="gateNote">Nama, waktu membuka, jumlah benar/salah, dan lama pengerjaan Anda dicatat dan bisa dilihat oleh pemilik halaman ini.</p>
+  </div>
+
+  <div id="main" style="display:none">
+    <div class="bar">
+      <div class="pill">Dijawab <b id="d">0</b>/15</div>
+      <div class="pill">Benar <b id="c">0</b></div>
+      <div class="pill">Salah <b id="w">0</b></div>
+      <div class="pill">Waktu <b id="t">00:00</b></div>
+    </div>
+    <div id="quiz"></div>
+    <div class="res" id="res">
+      <div class="big" id="big"></div>
+      <p id="msg"></p>
+      <p id="dur"></p>
+      <div class="rev" id="rev"></div>
+      <button class="again" onclick="begin(true)">Ulangi</button>
+    </div>
+  </div>
+</div>
+<script>
+const Q=[{"s": "Teori Hari 2 — bagian 2", "q": "UUD 1945 disahkan oleh PPKI pada tanggal ....", "o": ["17 Agustus 1945", "18 Agustus 1945", "29 Agustus 1945", "22 Juni 1945", "29 April 1945"], "a": 1, "e": "PPKI mengesahkan UUD 1945 pada 18 Agustus 1945, sehari setelah proklamasi. Anak kalimat tentang syariat Islam dihilangkan pada pengesahan ini."}, {"s": "Teori Hari 2 — bagian 2", "q": "Pengesahan UUD 1945 oleh PPKI dikukuhkan oleh KNIP pada ....", "o": ["18 Agustus 1945", "22 Juli 1959", "29 Agustus 1945", "10 Juli 1945", "5 Juli 1959"], "a": 2, "e": "KNIP mengukuhkan pengesahan UUD 1945 pada 29 Agustus 1945. Tanggal 18 Agustus adalah pengesahan oleh PPKI."}, {"s": "Teori Hari 2 — bagian 2", "q": "Panitia Sembilan yang merancang Piagam Jakarta, cikal bakal Pembukaan UUD 1945, bekerja pada ....", "o": ["29 April 1945", "29 Mei 1945", "1 Juni 1945", "22 Juni 1945", "18 Agustus 1945"], "a": 3, "e": "Panitia Sembilan (9 orang) merancang Piagam Jakarta pada 22 Juni 1945. Piagam ini menjadi cikal bakal Pembukaan UUD 1945."}, {"s": "Teori Hari 2 — bagian 3", "q": "Periode konstitusi yang menganut bentuk negara serikat (federasi) adalah ....", "o": ["UUD 1945 (18 Agustus 1945 – 27 Desember 1949)", "Konstitusi RIS", "UUDS 1950", "UUD 1945 Dekrit Presiden", "UUD 1945 hasil amendemen"], "a": 1, "e": "Bentuk negara serikat hanya ada pada Konstitusi RIS (27 Desember 1949 – 17 Agustus 1950). Periode lainnya berbentuk kesatuan."}, {"s": "Teori Hari 2 — bagian 3", "q": "Sistem pemerintahan parlementer berlaku pada periode ....", "o": ["Konstitusi RIS dan UUDS 1950", "UUD 1945 (1945–1949) dan UUD 1945 Dekrit", "UUDS 1950 dan UUD 1945 Orde Baru", "hanya UUDS 1950", "UUD 1945 hasil amendemen"], "a": 0, "e": "Parlementer berlaku pada Konstitusi RIS dan UUDS 1950. Periode UUD 1945 (asli, Dekrit, Orde Baru, dan amendemen) menganut presidensial."}, {"s": "Teori Hari 2 — bagian 3", "q": "Dekrit Presiden 5 Juli 1959 dikeluarkan karena ....", "o": ["Presiden ingin memperpanjang masa jabatannya", "Konstituante gagal menetapkan UUD baru", "DPR membubarkan kabinet", "terjadi pemberontakan di Timor Timur", "MPR menolak laporan pertanggungjawaban presiden"], "a": 1, "e": "Dekrit dikeluarkan karena Konstituante gagal menetapkan UUD baru. Isinya kembali ke UUD 1945."}, {"s": "Teori Hari 2 — bagian 3", "q": "Dekrit Presiden 5 Juli 1959 dikukuhkan secara aklamasi oleh DPR pada ....", "o": ["10 Juli 1959", "17 Agustus 1959", "22 Juli 1959", "29 Agustus 1959", "5 Agustus 1959"], "a": 2, "e": "DPR mengukuhkan Dekrit secara aklamasi pada 22 Juli 1959."}, {"s": "Teori Hari 2 — bagian 5", "q": "Berikut yang termasuk kesepakatan dasar amendemen UUD 1945, kecuali ....", "o": ["tidak mengubah Pembukaan UUD 1945", "tetap mempertahankan NKRI", "tetap mempertahankan sistem presidensial", "perubahan dilakukan secara addendum", "mengubah bentuk negara menjadi serikat"], "a": 4, "e": "Kesepakatan dasarnya: Pembukaan tidak diubah, NKRI dan sistem presidensial dipertahankan, perubahan secara addendum. Bentuk negara serikat bukan bagian darinya."}, {"s": "Teori Hari 2 — bagian 6", "q": "Jumlah ayat UUD 1945 sesudah amendemen adalah ....", "o": ["37 ayat", "65 ayat", "16 ayat", "194 ayat", "197 ayat"], "a": 3, "e": "Sebelum amendemen 65 ayat, sesudahnya 194 ayat. Bab (16) dan pasal (37) tidak berubah."}, {"s": "Teori Hari 2 — bagian 5", "q": "Jumlah pasal yang diubah pada Perubahan Kedua UUD 1945 (Sidang Tahunan MPR 2000) adalah ....", "o": ["9 pasal", "27 pasal", "23 pasal", "19 pasal", "37 pasal"], "a": 1, "e": "Perubahan Pertama 9 pasal, Kedua 27 pasal, Ketiga 23 pasal, Keempat 19 pasal."}, {"s": "Teori Hari 2 — bagian 6", "q": "Lembaga negara yang tidak ada lagi setelah amendemen UUD 1945 adalah ....", "o": ["MPR", "DPR", "BPK", "DPA", "Mahkamah Agung"], "a": 3, "e": "DPA (Dewan Pertimbangan Agung) dihapus. Setelah amendemen muncul DPD, KPU, MK, dan KY."}, {"s": "Teori Hari 2 — bagian 8", "q": "Pasal 1 ayat (3) UUD 1945 menyatakan bahwa Indonesia adalah ....", "o": ["negara kesatuan", "negara republik", "negara hukum", "negara demokrasi", "negara kepulauan"], "a": 2, "e": "Pasal 1 ayat (3): Indonesia adalah negara hukum. Bentuk negara kesatuan dan republik ada di Pasal 1 ayat (1)."}, {"s": "Teori Hari 2 — bagian 8", "q": "Presiden dan wakil presiden dipilih sepasang secara langsung oleh rakyat menurut pasal ....", "o": ["1 ayat (3)", "6A", "32", "37 ayat (5)", "33"], "a": 1, "e": "Pasal 6A mengatur pemilihan presiden dan wakil presiden sepasang, langsung oleh rakyat."}, {"s": "Teori Hari 2 — bagian 4", "q": "Orde Baru menjadikan UUD 1945 \"sakral\" antara lain melalui Tap MPR No. I/MPR/1983 yang berisi ....", "o": ["tidak akan mengubah UUD 1945", "pelaksanaan referendum", "pengangkatan presiden seumur hidup", "pembubaran DPR", "pemilihan presiden langsung"], "a": 0, "e": "Tap MPR No. I/MPR/1983 menyatakan MPR tidak akan mengubah UUD. Referendum diatur Tap MPR No. IV/MPR/1983 dan UU No. 5 Tahun 1985."}, {"s": "Teori Hari 2 — bagian 7", "q": "Presiden seumur hidup melalui Tap MPRS No. III/MPRS/1963 merupakan penyimpangan pada periode ....", "o": ["1945–1949", "Konstitusi RIS", "UUDS 1950", "1959–1965 (Orde Lama)", "1965–1998 (Orde Baru)"], "a": 3, "e": "Presiden seumur hidup lewat Tap MPRS No. III/MPRS/1963 terjadi pada 1959–1965 (Orde Lama), bersama pembubaran DPR dan Manipol sebagai GBHN."}];
+const L="ABCDE";let st,ok,no;
+let db=null,isAdmin=false,uid=null,attempts=[],rec=null,timer=null,startMs=0,namaPeserta='',queue=Promise.resolve();
+
+const fmtDur=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const fmtTime=ms=>ms?new Date(ms).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB':'-';
+
+function newRec(){
+  return {name:namaPeserta,openedMs:Date.now(),startedMs:null,finishedMs:null,durationSec:null,
+    answered:0,correct:0,wrong:0,total:Q.length,status:'dibuka',answers:Q.map(()=>-1)};
+}
+function save(){
+  if(!db||isAdmin||!rec||!uid)return;
+  const data=JSON.parse(JSON.stringify({name:namaPeserta,attempts:attempts}));
+  queue=queue.then(()=>db.doc('results/'+uid).set(data)).catch(()=>{});
+}
+
+function begin(again){
+  const n=document.getElementById('nama').value.trim();
+  if(!again){
+    if(!n){document.getElementById('nama').focus();document.getElementById('gateNote').textContent='Nama wajib diisi dulu.';return}
+    namaPeserta=n;
+  }
+  document.getElementById('gate').style.display='none';
+  document.getElementById('main').style.display='block';
+  // percobaan baru = catatan baru
+  if(again){rec=newRec();attempts.push(rec)}
+  rec.name=namaPeserta;rec.startedMs=Date.now();rec.status='mengerjakan';
+  startMs=rec.startedMs;
+  clearInterval(timer);
+  timer=setInterval(()=>{document.getElementById('t').textContent=fmtDur((Date.now()-startMs)/1000)},500);
+  document.getElementById('t').textContent='00:00';
+  start();save();
+}
+document.getElementById('goBtn').onclick=()=>begin(false);
+document.getElementById('nama').addEventListener('keydown',e=>{if(e.key==='Enter')begin(false)});
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let V=[];
+function start(){
+  st={};ok=0;no=0;
+  V=shuf(Q.map((_,i)=>i)).map(qi=>({qi,po:shuf(Q[qi].o.map((_,k)=>k))}));
+  const z=document.getElementById('quiz');z.innerHTML='';
+  V.forEach((v,i)=>{
+    const x=Q[v.qi];
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      v.po.map((k,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+x.o[k]+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const v=V[i],x=Q[v.qi];
+  const cp=v.po.indexOf(x.a);
+  for(let k=0;k<v.po.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===cp,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+cp).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[cp]+'. ')+x.e;
+  good?ok++:no++;upd();
+  rec.answers[v.qi]=v.po[j];rec.answered=ok+no;rec.correct=ok;rec.wrong=no;
+  if(ok+no===Q.length){done()}else{save()}
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  clearInterval(timer);
+  const sec=(Date.now()-startMs)/1000;
+  rec.finishedMs=Date.now();rec.durationSec=Math.round(sec);rec.status='selesai';save();
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi UUD 1945 sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teori Hari 2, lalu coba lagi.');
+  document.getElementById('dur').textContent='Waktu pengerjaan: '+fmtDur(sec);
+  const bad=V.map((v,i)=>st[i]!==v.po.indexOf(Q[v.qi].a)?'• No. '+(i+1)+' ('+Q[v.qi].s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- pencatatan & rekap (hanya aktif jika penyimpanan tersedia) ---------- */
+function renderRekap(snaps){
+  const docs=[];
+  snaps.forEach(sn=>{const x=sn.data()||{};(x.attempts||[]).forEach(a=>docs.push(Object.assign({},a,{name:x.name||a.name})))});
+  docs.sort((a,b)=>(b.openedMs||0)-(a.openedMs||0));
+  const tb=document.getElementById('tb');tb.textContent='';
+  let fin=0,sumB=0;
+  docs.forEach(d=>{
+    if(d.status==='selesai'){fin++;sumB+=d.correct||0}
+    const tr=document.createElement('tr');
+    const cells=[[d.name||'(belum isi nama)',''],[fmtTime(d.openedMs),''],[d.status||'-',''],[(d.answered||0)+'/'+(d.total||Q.length),''],[String(d.correct||0),'g'],[String(d.wrong||0),'r'],[d.durationSec!=null?fmtDur(d.durationSec):(d.startedMs?'berjalan':'-'),'']];
+    cells.forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;if(c)td.className=c;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+  const sum=document.getElementById('sum');sum.textContent='';
+  [['Percobaan',docs.length],['Selesai',fin],['Rata-rata benar (selesai)',fin?(sumB/fin).toFixed(1)+'/'+Q.length:'-']].forEach(([k,v])=>{
+    const p=document.createElement('div');p.className='pill';p.append(k+' ');const b=document.createElement('b');b.textContent=v;p.appendChild(b);sum.appendChild(p)});
+  document.getElementById('tbl').style.display=docs.length?'table':'none';
+  document.getElementById('rekapMsg').textContent=docs.length?'Diperbarui langsung saat peserta mengerjakan.':'Belum ada yang membuka halaman ini.';
+}
+async function initCaps(){
+  if(!(window.claude&&claude.use))return;
+  try{const u=await claude.use('user');if(u){isAdmin=await u.canEdit();uid=await u.id()}}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  if(!db){return}
+  if(isAdmin){
+    const o=document.getElementById('own');o.style.display='block';
+    o.textContent='Mode pemilik: hasil Anda sendiri tidak dicatat. Rekap peserta ada di bawah.';
+    document.getElementById('rekap').style.display='block';
+    const t=setTimeout(()=>{document.getElementById('rekapMsg').textContent='Data belum bisa dijangkau, mungkin tertunda.'},10000);
+    db.collection('results').orderBy('openedMs','desc').limit(500).onSnapshot(snap=>{clearTimeout(t);renderRekap(snap.docs)},()=>{clearTimeout(t);document.getElementById('rekapMsg').textContent='Gagal memuat rekap.'});
+  }else{
+    // catat waktu halaman dibuka
+    save();
+  }
+}
+rec=newRec();attempts=[rec];
+initCaps();
+</script>
+</body>
+</html>

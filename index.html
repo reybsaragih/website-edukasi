@@ -8,6 +8,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 :root{color-scheme:light;--bg:#eef1f9;--card:#fff;--ink:#1d2125;--mut:#5f6368;--line:#d5d9e0;--blue:#0069b4;--amber:#ffc24d;--red:#b3261e}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Roboto,Arial,sans-serif}
 nav{display:flex;gap:.5rem;justify-content:flex-end;padding:.75rem 1rem;background:var(--card);border-bottom:1px solid var(--line)}
 main{max-width:68rem;margin:auto;padding:1rem}
@@ -35,13 +36,15 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 </style>
 </head>
 <body>
-<nav id="menu"><button onclick="beranda()">Beranda</button><button onclick="catatan()">Catatan</button></nav>
+<nav id="menu" hidden><button id="mb" onclick="beranda()">Beranda</button><button id="mc" onclick="catatan()">Catatan</button></nav>
 <main id="app">Memuat...</main>
 <script>
 const DETIK=Math.round(6000/110),API='https://api.github.com/repos/reybsaragih/website-edukasi/contents/';
 const TOPIK={1:'TWK: Pancasila',2:'TWK: UUD 1945',3:'TWK: Bhinneka Tunggal Ika',4:'TWK: NKRI (1)',5:'TWK: NKRI (2)',6:'TWK: Sejarah (1)',7:'TWK: Sejarah (2)'};
-const app=document.getElementById('app'),menu=document.getElementById('menu');
-let HARI={},U,timer;
+const app=document.getElementById('app'),menu=document.getElementById('menu'),mb=document.getElementById('mb'),mc=document.getElementById('mc');
+let HARI={},U,timer,langsung=false;
+// Menu: 'utama' = hanya Catatan, 'lain' = hanya Beranda, '' = tanpa menu. Lewat tautan hari selalu tanpa menu.
+function nav(m){menu.hidden=langsung||!m;mb.hidden=m!=='lain';mc.hidden=m!=='utama'}
 async function muat(){
  try{
   const r=await fetch(API);if(!r.ok)throw 0;
@@ -51,14 +54,14 @@ async function muat(){
   rute();addEventListener('hashchange',rute)
  }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang.</p>')}}
 // Tautan per hari: .../#hari-1
-function rute(){const m=location.hash.match(/^#hari-(\d+)$/);m&&HARI[m[1]]?folder(+m[1]):beranda()}
+function rute(){const m=location.hash.match(/^#hari-(\d+)$/);langsung=!!(m&&HARI[m[1]]);langsung?folder(+m[1]):beranda()}
 function topik(n){return TOPIK[n]||(HARI[n].materi||HARI[n].soal).replace(/\.\w+$/,'').replace(/^.*?hari[_ -]*\d+[_ -]*/i,'').replace(/_+/g,' ')}
 function baca(){try{return JSON.parse(localStorage.getItem('cpns'))||[]}catch(e){return[]}}
 function catat(hari,aksi,hasil){const d=baca();d.unshift({t:new Date().toLocaleString('id-ID'),hari,aksi,hasil:hasil||'-'});try{localStorage.setItem('cpns',JSON.stringify(d.slice(0,200)))}catch(e){}}
 function tampil(h){app.innerHTML=h;scrollTo(0,0)}
-function beranda(){clearInterval(timer);menu.hidden=false;history.replaceState(null,'',location.pathname);const k=Object.keys(HARI).sort((a,b)=>a-b);
+function beranda(){clearInterval(timer);nav('utama');history.replaceState(null,'',location.pathname);const k=Object.keys(HARI).sort((a,b)=>a-b);
  tampil(`<h1>Siap CPNS 2027</h1><div class="kartu"><h2>Try out TWK</h2><p>Maksimal 30 soal acak dari semua hari. Waktu proporsional SKD, sekitar 27 menit untuk 30 soal. Ambang batas acuan: 65 (13 benar).</p><button class="utama" onclick="tryout()">Mulai try out</button></div><div class="kartu"><b>Strategi</b><br>1. Jawab yang yakin dulu.<br>2. Tandai ragu-ragu dan lewati, jangan terpaku.<br>3. Tidak ada pengurangan nilai, jadi isi semua sebelum selesai.</div><div class="grid">${k.map(n=>`<button onclick="folder(${n})">📁 Hari ${n}<small>${topik(n)}</small></button>`).join('')||'Belum ada file.'}</div>`)}
-function folder(n){const h=HARI[n];clearInterval(timer);menu.hidden=false;history.replaceState(null,'','#hari-'+n);catat('Hari '+n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat('Hari ${n}','Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="latihan(${n})">📝 Mulai latihan harian</button>`:'<span>Soal belum diunggah</span>'}</div><p>Tautan hari ini:<br><a href="#hari-${n}">${location.href}</a></p>`)}
+function folder(n){const h=HARI[n];clearInterval(timer);nav('lain');history.replaceState(null,'','#hari-'+n);catat('Hari '+n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat('Hari ${n}','Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="latihan(${n})">📝 Mulai latihan harian</button>`:'<span>Soal belum diunggah</span>'}</div>${langsung?'':`<p>Tautan hari ini:<br><a href="#hari-${n}">${location.href}</a></p>`}`)}
 async function ambil(n){
  const r=await fetch(encodeURIComponent(HARI[n].soal));if(!r.ok)throw 0;
  const m=(await r.text()).match(/const Q\s*=\s*(\[[\s\S]*?\])\s*;\s*const L/);
@@ -70,7 +73,7 @@ async function tryout(){try{
  for(let i=semua.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[semua[i],semua[j]]=[semua[j],semua[i]]}
  mulai('Try out TWK',semua.slice(0,30))}catch(e){gagal()}}
 function mulai(judul,Q){
- clearInterval(timer);menu.hidden=true;catat(judul,'Mulai');
+ clearInterval(timer);nav('');catat(judul,'Mulai');
  U={judul,Q,i:0,j:[],r:[],akhir:Date.now()+Q.length*DETIK*1000};
  soal();timer=setInterval(jam,250)}
 function jam(){const s=Math.max(0,Math.ceil((U.akhir-Date.now())/1000)),w=document.getElementById('waktu');
@@ -81,11 +84,12 @@ function soal(){const{Q,i,j,r}=U,x=Q[i];
 function ke(k){U.i=k;soal()}
 function akhiri(){const kosong=U.Q.length-U.j.filter(v=>v>=0).length,ragu=U.r.filter(Boolean).length;
  tampil(`<div id="waktu" class="kartu"></div><div class="kartu"><h2>Selesaikan ujian?</h2><p>Belum dijawab: ${kosong}. Ragu-ragu: ${ragu}.</p><div class="baris"><button onclick="soal()">Kembali ke soal</button><button class="utama" onclick="selesai()">Ya, selesai</button></div></div>`);jam()}
-function selesai(){clearInterval(timer);menu.hidden=false;const{Q,j,judul}=U;
+function selesai(){clearInterval(timer);nav('lain');const{Q,j,judul}=U;
  const b=Q.filter((x,i)=>j[i]===x.a).length,hasil=`${b} benar dari ${Q.length}, nilai ${b*5} dari ${Q.length*5}`;
  catat(judul,'Selesai',hasil);
- tampil(`<div class="kartu"><h2>${hasil}</h2>${judul==='Try out TWK'&&Q.length===30?`<p>${b*5>=65?'Di atas':'Di bawah'} ambang batas acuan 65.</p>`:''}</div>${Q.map((x,i)=>`<div class="kartu"><b>${i+1}. ${x.q}</b><br>${j[i]===x.a?'✅ Benar':'❌ Jawaban Anda: '+(j[i]>=0?x.o[j[i]]:'kosong')}<br>Kunci: ${x.o[x.a]}<small>${x.e||''}</small></div>`).join('')}`)}
-function catatan(){const d=baca();tampil(`<h2>Catatan akses dan nilai</h2><p>Tersimpan hanya di browser ini.</p><div class="kartu" style="overflow-x:auto"><table><tr><th>Waktu</th><th>Sesi</th><th>Aktivitas</th><th>Hasil</th></tr>${d.map(x=>`<tr><td>${x.t}</td><td>${x.hari}</td><td>${x.aksi}</td><td>${x.hasil}</td></tr>`).join('')}</table></div>`)}
+ const n=judul.match(/^Hari (\d+)$/);
+ tampil(`<div class="kartu"><h2>${hasil}</h2>${judul==='Try out TWK'&&Q.length===30?`<p>${b*5>=65?'Di atas':'Di bawah'} ambang batas acuan 65.</p>`:''}${n?`<button onclick="folder(${n[1]})">Kembali ke Hari ${n[1]}</button>`:''}</div>${Q.map((x,i)=>`<div class="kartu"><b>${i+1}. ${x.q}</b><br>${j[i]===x.a?'✅ Benar':'❌ Jawaban Anda: '+(j[i]>=0?x.o[j[i]]:'kosong')}<br>Kunci: ${x.o[x.a]}<small>${x.e||''}</small></div>`).join('')}`)}
+function catatan(){nav('lain');const d=baca();tampil(`<h2>Catatan akses dan nilai</h2><p>Tersimpan hanya di browser ini.</p><div class="kartu" style="overflow-x:auto"><table><tr><th>Waktu</th><th>Sesi</th><th>Aktivitas</th><th>Hasil</th></tr>${d.map(x=>`<tr><td>${x.t}</td><td>${x.hari}</td><td>${x.aksi}</td><td>${x.hasil}</td></tr>`).join('')}</table></div>`)}
 muat();
 </script>
 </body>

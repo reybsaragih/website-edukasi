@@ -5,33 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siap CPNS 2027</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#202124;--mut:#5f6368;--line:#dadce0;--blue:#1a73e8;--on:#fff;--ok:#188038;--no:#c5221f}
-@media (prefers-color-scheme:dark){:root{--bg:#202124;--ink:#e8eaed;--mut:#bdc1c6;--line:#5f6368;--blue:#8ab4f8;--on:#202124;--ok:#81c995;--no:#f28b82}}
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+:root{color-scheme:light;--bg:#eef1f9;--card:#fff;--ink:#1d2125;--mut:#5f6368;--line:#d5d9e0;--blue:#0069b4;--amber:#ffc24d;--red:#b3261e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Roboto,Arial,sans-serif}
-nav{display:flex;gap:.5rem;justify-content:flex-end;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
-main{max-width:46rem;margin:auto;padding:1.5rem 1rem}
-h1{text-align:center;font-weight:500;font-size:2.4rem;margin:1.5rem 0}
-button,input,a.tbl{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:2rem;padding:.6rem 1.2rem;text-decoration:none;display:inline-block;cursor:pointer}
-input{width:100%;margin-bottom:1.5rem;cursor:text}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem}
-.grid>*,.opsi{border-radius:.75rem;text-align:left}
-.opsi{display:block;width:100%;margin:.5rem 0}
+nav{display:flex;gap:.5rem;justify-content:flex-end;padding:.75rem 1rem;background:var(--card);border-bottom:1px solid var(--line)}
+main{max-width:68rem;margin:auto;padding:1rem}
+h1{text-align:center}
+button,input,a.tbl{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.6rem 1.2rem;text-decoration:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue)}
+.utama{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;margin-top:1rem}
+.grid>*{text-align:left}
 small{display:block;color:var(--mut)}
-progress{width:100%}
-.ok{color:var(--ok)}.no{color:var(--no)}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1rem;margin-bottom:1rem}
+.ujian{display:grid;grid-template-columns:1fr 18rem;gap:1rem;align-items:start}
+@media(max-width:46rem){.ujian{grid-template-columns:1fr}}
+.atas{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+#waktu{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+#waktu.awas{background:var(--amber)}#waktu.gawat{background:var(--red);color:#fff}
+label{display:flex;gap:.6rem;padding:.6rem;cursor:pointer}
+.baris{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.nomor{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.75rem 0}
+.nomor button{padding:.5rem 0}
+.nomor .isi{background:var(--blue);color:#fff}
+.nomor .ragu{background:var(--amber);color:var(--ink)}
+.nomor .kini{border:3px solid var(--ink)}
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}
 </style>
 </head>
 <body>
-<nav><button onclick="beranda()">Beranda</button><button onclick="catatan()">Catatan</button></nav>
+<nav id="menu"><button onclick="beranda()">Beranda</button><button onclick="catatan()">Catatan</button></nav>
 <main id="app">Memuat...</main>
 <script>
-const DETIK=60,API='https://api.github.com/repos/reybsaragih/website-edukasi/contents/';
+const DETIK=Math.round(6000/110),API='https://api.github.com/repos/reybsaragih/website-edukasi/contents/';
 const TOPIK={1:'TWK: Pancasila',2:'TWK: UUD 1945',3:'TWK: Bhinneka Tunggal Ika',4:'TWK: NKRI (1)',5:'TWK: NKRI (2)',6:'TWK: Sejarah (1)',7:'TWK: Sejarah (2)'};
-const app=document.getElementById('app');
-let HARI={},timer;
-// File dikenali dari "hari<angka>" pada namanya: PDF = materi, HTML = soal
+const app=document.getElementById('app'),menu=document.getElementById('menu');
+let HARI={},U,timer;
 async function muat(){
  try{
   const r=await fetch(API);if(!r.ok)throw 0;
@@ -39,30 +49,41 @@ async function muat(){
    const m=f.name.match(/hari[_ -]*(\d+).*\.(pdf|html)$/i);if(!m)continue;
    const h=HARI[+m[1]]||(HARI[+m[1]]={});h[m[2].toLowerCase()==='pdf'?'materi':'soal']=f.name}
   beranda()
- }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang halaman.</p>')}}
+ }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang.</p>')}}
 function topik(n){return TOPIK[n]||(HARI[n].materi||HARI[n].soal).replace(/\.\w+$/,'').replace(/^.*?hari[_ -]*\d+[_ -]*/i,'').replace(/_+/g,' ')}
 function baca(){try{return JSON.parse(localStorage.getItem('cpns'))||[]}catch(e){return[]}}
 function catat(hari,aksi,hasil){const d=baca();d.unshift({t:new Date().toLocaleString('id-ID'),hari,aksi,hasil:hasil||'-'});try{localStorage.setItem('cpns',JSON.stringify(d.slice(0,200)))}catch(e){}}
-function tampil(h){clearInterval(timer);app.innerHTML=h;scrollTo(0,0)}
-function beranda(){tampil('<h1>Siap CPNS 2027</h1><input placeholder="Cari hari atau topik" aria-label="Cari" oninput="daftar(this.value)"><div class="grid" id="grid"></div>');daftar('')}
-function daftar(q){document.getElementById('grid').innerHTML=Object.keys(HARI).sort((a,b)=>a-b).filter(n=>('hari '+n+' '+topik(n)).toLowerCase().includes(q.toLowerCase())).map(n=>`<button onclick="folder(${n})">📁 Hari ${n}<small>${topik(n)}</small></button>`).join('')||'Belum ada file.'}
-function folder(n){const h=HARI[n];catat(n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat(${n},'Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="mulai(${n})">📝 Soal harian<small>${DETIK} detik per soal</small></button>`:'<span>Soal belum diunggah</span>'}</div>`)}
-async function mulai(n){
- try{
-  const r=await fetch(encodeURIComponent(HARI[n].soal));if(!r.ok)throw 0;
-  const m=(await r.text()).match(/const Q\s*=\s*(\[[\s\S]*?\])\s*;\s*const L/);
-  const Q=new Function('return '+m[1])();
-  catat(n,'Mulai tes');soal(n,Q,0,0,[])
- }catch(e){tampil('<p>Soal tidak bisa dibaca. Periksa format file latihan.</p>')}}
-function soal(n,Q,i,benar,ulas){
- if(i===Q.length){const hasil=benar+' benar dari '+i;catat(n,'Selesai tes',hasil);tampil(`<h2>${hasil}</h2><p>Nilai latihan: ${Math.round(benar/i*100)}</p>${ulas.join('<hr>')}<p><button onclick="beranda()">Pilih hari lain</button></p>`);return}
- const x=Q[i];
- tampil(`<p>Soal ${i+1} dari ${Q.length}. Sisa <b id="sisa">${DETIK}</b> detik</p><progress id="bar" max="${DETIK}" value="${DETIK}"></progress><small>${x.s||''}</small><h3>${x.q}</h3><div id="opsi"></div>`);
- const akhir=Date.now()+DETIK*1000;
- const jawab=j=>{const ok=j===x.a;ulas.push(`<p><b>${i+1}. ${x.q}</b><br><span class="${ok?'ok':'no'}">Jawaban Anda: ${j<0?'waktu habis':x.o[j]}</span><br>Kunci: ${x.o[x.a]}<small>${x.e||''}</small></p>`);soal(n,Q,i+1,benar+ok,ulas)};
- x.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opsi';b.textContent='ABCDE'[j]+'. '+o;b.onclick=()=>jawab(j);document.getElementById('opsi').append(b)});
- timer=setInterval(()=>{const s=Math.max(0,Math.ceil((akhir-Date.now())/1000));document.getElementById('sisa').textContent=s;document.getElementById('bar').value=s;if(!s)jawab(-1)},250)}
-function catatan(){const d=baca();tampil(`<h2>Catatan akses dan nilai</h2><p>Tersimpan hanya di browser ini.</p><div style="overflow-x:auto"><table><tr><th>Waktu</th><th>Hari</th><th>Aktivitas</th><th>Hasil</th></tr>${d.map(x=>`<tr><td>${x.t}</td><td>${x.hari}</td><td>${x.aksi}</td><td>${x.hasil}</td></tr>`).join('')}</table></div>${d.length?'':'<p>Belum ada catatan.</p>'}`)}
+function tampil(h){app.innerHTML=h;scrollTo(0,0)}
+function beranda(){clearInterval(timer);menu.hidden=false;const k=Object.keys(HARI).sort((a,b)=>a-b);
+ tampil(`<h1>Siap CPNS 2027</h1><div class="kartu"><h2>Try out TWK</h2><p>Maksimal 30 soal acak dari semua hari. Waktu proporsional SKD, sekitar 27 menit untuk 30 soal. Ambang batas acuan: 65 (13 benar).</p><button class="utama" onclick="tryout()">Mulai try out</button></div><div class="kartu"><b>Strategi</b><br>1. Jawab yang yakin dulu.<br>2. Tandai ragu-ragu dan lewati, jangan terpaku.<br>3. Tidak ada pengurangan nilai, jadi isi semua sebelum selesai.</div><div class="grid">${k.map(n=>`<button onclick="folder(${n})">📁 Hari ${n}<small>${topik(n)}</small></button>`).join('')||'Belum ada file.'}</div>`)}
+function folder(n){const h=HARI[n];catat(n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat(${n},'Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="latihan(${n})">📝 Latihan harian</button>`:'<span>Soal belum diunggah</span>'}</div>`)}
+async function ambil(n){
+ const r=await fetch(encodeURIComponent(HARI[n].soal));if(!r.ok)throw 0;
+ const m=(await r.text()).match(/const Q\s*=\s*(\[[\s\S]*?\])\s*;\s*const L/);
+ return new Function('return '+m[1])()}
+const gagal=()=>tampil('<p>Soal tidak bisa dibaca. Periksa apakah file latihan sudah diunggah dan formatnya sama.</p>');
+async function latihan(n){try{mulai('Hari '+n,await ambil(n))}catch(e){gagal()}}
+async function tryout(){try{
+ const semua=(await Promise.all(Object.keys(HARI).filter(n=>HARI[n].soal).map(ambil))).flat();if(!semua.length)throw 0;
+ for(let i=semua.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[semua[i],semua[j]]=[semua[j],semua[i]]}
+ mulai('Try out TWK',semua.slice(0,30))}catch(e){gagal()}}
+function mulai(judul,Q){
+ clearInterval(timer);menu.hidden=true;catat(judul,'Mulai');
+ U={judul,Q,i:0,j:[],r:[],akhir:Date.now()+Q.length*DETIK*1000};
+ soal();timer=setInterval(jam,250)}
+function jam(){const s=Math.max(0,Math.ceil((U.akhir-Date.now())/1000)),w=document.getElementById('waktu');
+ if(!s)return selesai();
+ if(w){w.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');w.className='kartu '+(s<=60?'gawat':s<=300?'awas':'')}}
+function soal(){const{Q,i,j,r}=U,x=Q[i];
+ tampil(`<div class="atas"><b class="kartu">${U.judul}</b><div id="waktu" class="kartu" role="timer"></div></div><div class="ujian"><section><div class="kartu"><b>Soal ${i+1}</b> | ${j[i]>=0?'Sudah dijawab':'Belum dijawab'} | Nilai 5 <button onclick="U.r[${i}]=!U.r[${i}];soal()">⚑ ${r[i]?'Batal ragu':'Ragu-ragu'}</button></div><div class="kartu"><p>${x.q}</p>${x.o.map((o,k)=>`<label><input type="radio" name="o" ${j[i]===k?'checked':''} onchange="U.j[${i}]=${k};soal()"> ${'abcde'[k]}. ${o}</label>`).join('')}</div><div class="baris"><button class="utama" onclick="ke(${i-1})" ${i?'':'disabled'}>Sebelumnya</button><button class="utama" onclick="${i<Q.length-1?`ke(${i+1})`:'akhiri()'}">${i<Q.length-1?'Berikutnya':'Selesai'}</button></div></section><aside class="kartu"><b>Navigasi soal</b><div class="nomor">${Q.map((_,k)=>`<button onclick="ke(${k})" class="${r[k]?'ragu':j[k]>=0?'isi':''} ${k===i?'kini':''}">${k+1}</button>`).join('')}</div><small>Biru: terjawab. Kuning: ragu-ragu.</small><button onclick="akhiri()">Selesaikan ujian</button></aside></div>`);jam()}
+function ke(k){U.i=k;soal()}
+function akhiri(){const kosong=U.Q.length-U.j.filter(v=>v>=0).length,ragu=U.r.filter(Boolean).length;
+ tampil(`<div id="waktu" class="kartu"></div><div class="kartu"><h2>Selesaikan ujian?</h2><p>Belum dijawab: ${kosong}. Ragu-ragu: ${ragu}.</p><div class="baris"><button onclick="soal()">Kembali ke soal</button><button class="utama" onclick="selesai()">Ya, selesai</button></div></div>`);jam()}
+function selesai(){clearInterval(timer);menu.hidden=false;const{Q,j,judul}=U;
+ const b=Q.filter((x,i)=>j[i]===x.a).length,hasil=`${b} benar dari ${Q.length}, nilai ${b*5} dari ${Q.length*5}`;
+ catat(judul,'Selesai',hasil);
+ tampil(`<div class="kartu"><h2>${hasil}</h2>${judul==='Try out TWK'&&Q.length===30?`<p>${b*5>=65?'Di atas':'Di bawah'} ambang batas acuan 65.</p>`:''}</div>${Q.map((x,i)=>`<div class="kartu"><b>${i+1}. ${x.q}</b><br>${j[i]===x.a?'✅ Benar':'❌ Jawaban Anda: '+(j[i]>=0?x.o[j[i]]:'kosong')}<br>Kunci: ${x.o[x.a]}<small>${x.e||''}</small></div>`).join('')}`)}
+function catatan(){const d=baca();tampil(`<h2>Catatan akses dan nilai</h2><p>Tersimpan hanya di browser ini.</p><div class="kartu" style="overflow-x:auto"><table><tr><th>Waktu</th><th>Sesi</th><th>Aktivitas</th><th>Hasil</th></tr>${d.map(x=>`<tr><td>${x.t}</td><td>${x.hari}</td><td>${x.aksi}</td><td>${x.hasil}</td></tr>`).join('')}</table></div>`)}
 muat();
 </script>
 </body>

@@ -48,15 +48,17 @@ async function muat(){
   for(const f of await r.json()){
    const m=f.name.match(/hari[_ -]*(\d+).*\.(pdf|html)$/i);if(!m)continue;
    const h=HARI[+m[1]]||(HARI[+m[1]]={});h[m[2].toLowerCase()==='pdf'?'materi':'soal']=f.name}
-  beranda()
+  rute();addEventListener('hashchange',rute)
  }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang.</p>')}}
+// Tautan per hari: .../#hari-1
+function rute(){const m=location.hash.match(/^#hari-(\d+)$/);m&&HARI[m[1]]?folder(+m[1]):beranda()}
 function topik(n){return TOPIK[n]||(HARI[n].materi||HARI[n].soal).replace(/\.\w+$/,'').replace(/^.*?hari[_ -]*\d+[_ -]*/i,'').replace(/_+/g,' ')}
 function baca(){try{return JSON.parse(localStorage.getItem('cpns'))||[]}catch(e){return[]}}
 function catat(hari,aksi,hasil){const d=baca();d.unshift({t:new Date().toLocaleString('id-ID'),hari,aksi,hasil:hasil||'-'});try{localStorage.setItem('cpns',JSON.stringify(d.slice(0,200)))}catch(e){}}
 function tampil(h){app.innerHTML=h;scrollTo(0,0)}
-function beranda(){clearInterval(timer);menu.hidden=false;const k=Object.keys(HARI).sort((a,b)=>a-b);
+function beranda(){clearInterval(timer);menu.hidden=false;history.replaceState(null,'',location.pathname);const k=Object.keys(HARI).sort((a,b)=>a-b);
  tampil(`<h1>Siap CPNS 2027</h1><div class="kartu"><h2>Try out TWK</h2><p>Maksimal 30 soal acak dari semua hari. Waktu proporsional SKD, sekitar 27 menit untuk 30 soal. Ambang batas acuan: 65 (13 benar).</p><button class="utama" onclick="tryout()">Mulai try out</button></div><div class="kartu"><b>Strategi</b><br>1. Jawab yang yakin dulu.<br>2. Tandai ragu-ragu dan lewati, jangan terpaku.<br>3. Tidak ada pengurangan nilai, jadi isi semua sebelum selesai.</div><div class="grid">${k.map(n=>`<button onclick="folder(${n})">📁 Hari ${n}<small>${topik(n)}</small></button>`).join('')||'Belum ada file.'}</div>`)}
-function folder(n){const h=HARI[n];catat(n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat(${n},'Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="latihan(${n})">📝 Latihan harian</button>`:'<span>Soal belum diunggah</span>'}</div>`)}
+function folder(n){const h=HARI[n];clearInterval(timer);menu.hidden=false;history.replaceState(null,'','#hari-'+n);catat('Hari '+n,'Buka folder');tampil(`<h2>Hari ${n}: ${topik(n)}</h2><div class="grid">${h.materi?`<a class="tbl" target="_blank" href="${encodeURIComponent(h.materi)}" onclick="catat('Hari ${n}','Baca materi')">📄 Materi (PDF)</a>`:'<span>Materi belum diunggah</span>'}${h.soal?`<button onclick="latihan(${n})">📝 Mulai latihan harian</button>`:'<span>Soal belum diunggah</span>'}</div><p>Tautan hari ini:<br><a href="#hari-${n}">${location.href}</a></p>`)}
 async function ambil(n){
  const r=await fetch(encodeURIComponent(HARI[n].soal));if(!r.ok)throw 0;
  const m=(await r.text()).match(/const Q\s*=\s*(\[[\s\S]*?\])\s*;\s*const L/);

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Harian CPNS 2027</title>
+<style>html,body{margin:0;height:100%;background:#eef1f9;font-family:Arial,sans-serif;color:#1d2125}iframe{display:block;border:0;width:100%;height:100%}</style>
+</head>
+<body>
+<script>
+// Tautan khusus: hari.html?n=1 membuka satu hari tanpa menu
+const n=Number(new URLSearchParams(location.search).get('n'));
+if(Number.isInteger(n)&&n>0){
+ const f=document.createElement('iframe');
+ f.title='Latihan Hari '+n;
+ f.onload=()=>{const s=f.contentDocument.createElement('style');s.textContent='#menu{display:none!important}a[href^="#hari-"],p:has(>a[href^="#hari-"]){display:none}';f.contentDocument.head.append(s)};
+ f.src='index.html?v=4#hari-'+n;
+ document.body.append(f);
+}else document.body.textContent='Tautan tidak lengkap. Contoh yang benar: hari.html?n=1';
+</script>
+</body>
+</html>

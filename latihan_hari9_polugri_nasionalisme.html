@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 9 — TWK: Politik Luar Negeri dan Nasionalisme</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 9 — TWK: Politik Luar Negeri dan Nasionalisme</h1>
+  <p class="sub">11 soal: 3 Politik Luar Negeri (tersulit dan penting), 7 dari buku (bab Nasionalisme dan Try Out TWK), dan 1 kasus HOTS.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/11</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+ {
+  "s": "Politik Luar Negeri",
+  "q": "Dari sepuluh negara anggota ASEAN sebelum Timor Leste, negara yang paling akhir bergabung adalah ....",
+  "o": [
+   "Laos",
+   "Myanmar",
+   "Vietnam",
+   "Kamboja",
+   "Brunei Darussalam"
+  ],
+  "a": 3,
+  "e": "Kamboja bergabung pada 1999. Brunei 1984, Vietnam 1995, serta Laos dan Myanmar 1997."
+ },
+ {
+  "s": "Politik Luar Negeri",
+  "q": "Negara berikut yang bukan termasuk pendiri ASEAN pada 8 Agustus 1967 adalah ....",
+  "o": [
+   "Indonesia",
+   "Malaysia",
+   "Filipina",
+   "Singapura",
+   "Vietnam"
+  ],
+  "a": 4,
+  "e": "Pendiri ASEAN lima negara: Indonesia, Malaysia, Filipina, Singapura, dan Thailand. Vietnam bergabung pada 1995."
+ },
+ {
+  "s": "Politik Luar Negeri",
+  "q": "Lima negara pemrakarsa KAA adalah sebagai berikut, kecuali ....",
+  "o": [
+   "India",
+   "Pakistan",
+   "Burma",
+   "Sri Lanka",
+   "Mesir"
+  ],
+  "a": 4,
+  "e": "Lima pemrakarsa: Indonesia, India, Pakistan, Burma, dan Sri Lanka. Mesir ikut sebagai peserta, bukan pemrakarsa."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Nasionalisme atau semangat kebangsaan merupakan cerminan dari sila Pancasila yang ke ....",
+  "o": [
+   "Satu",
+   "Dua",
+   "Tiga",
+   "Empat",
+   "Lima"
+  ],
+  "a": 2,
+  "e": "Salah satu indikator pengamalan sila ketiga adalah mengembangkan rasa kebanggaan berkebangsaan dan bertanah air Indonesia."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Nasionalisme adalah suatu persatuan perangai atau karakter yang timbul karena perasaan senasib. Pengertian ini dikemukakan oleh ....",
+  "o": [
+   "Ir. Soekarno",
+   "Otto Bauer",
+   "Hans Kohn",
+   "Aristoteles",
+   "Boedi Oetomo"
+  ],
+  "a": 1,
+  "e": "Pengertian tersebut adalah pengertian nasionalisme menurut Otto Bauer."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Salah satu contoh ancaman disintegrasi dari keutuhan suatu masyarakat di lingkungan pelajar adalah ....",
+  "o": [
+   "Etnosentrisme",
+   "Aksi demonstrasi",
+   "Tindakan korupsi",
+   "Tindak kriminalitas",
+   "Tawuran antarsekolah"
+  ],
+  "a": 4,
+  "e": "Tawuran pelajar antarsekolah adalah salah satu ancaman disintegrasi di kalangan pelajar."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Bendera Pusaka disimpan dan tidak dikibarkan lagi pada Hari Ulang Tahun Kemerdekaan Republik Indonesia sejak tahun ....",
+  "o": [
+   "1946",
+   "1959",
+   "1966",
+   "1969",
+   "1972"
+  ],
+  "a": 3,
+  "e": "Bendera Pusaka disimpan dan tidak dikibarkan lagi pada peringatan HUT Kemerdekaan RI sejak 1969."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Indonesia adalah negara dengan lima agama yang dianut warga negaranya. Hubungan antara agama dan negara di Indonesia adalah ....",
+  "o": [
+   "Indonesia memperhatikan kehidupan agama para warga negaranya",
+   "Kehidupan bernegara di Indonesia menjadi tolak ukur berlakunya agama di Indonesia",
+   "Indonesia berdasarkan hukum agama tertentu",
+   "Indonesia mengakui adanya banyak agama",
+   "Indonesia menolak agama lain yang masuk ke Indonesia"
+  ],
+  "a": 0,
+  "e": "Setiap warga negara dijamin kebebasannya memilih agama yang diakui pemerintah. Memilih agama adalah hak setiap orang dan negara dilarang memaksa."
+ },
+ {
+  "s": "Bab Nasionalisme",
+  "q": "Negara menghormati dan memelihara bahasa daerah sebagai ....",
+  "o": [
+   "Ciri khas negara",
+   "Kekayaan budaya nasional",
+   "Warisan nenek moyang",
+   "Bahasa ibu",
+   "Keragaman negara"
+  ],
+  "a": 1,
+  "e": "UUD 1945 Pasal 32 ayat 2: negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional."
+ },
+ {
+  "s": "Bab Nasionalisme (Review TWK)",
+  "q": "Atlet sebagai perwakilan negara harus bertanding sungguh-sungguh. Contoh sikap nasionalisme yang benar dari seorang atlet adalah ....",
+  "o": [
+   "Atlet tinju menjadi brand ambassador sarung tinju produk luar negeri",
+   "Pelatih hanya memilih pemain yang membela klub luar negeri karena dianggap lebih berkualitas",
+   "Kiper timnas memaksa tetap bermain walau cedera dan layak diganti",
+   "Sebelum bertanding, pemain sepak bola Indonesia menyanyikan lagu Indonesia Raya",
+   "Pemain sepak bola Indonesia harus warga negara asli, bukan pemain naturalisasi"
+  ],
+  "a": 3,
+  "e": "Menyanyikan lagu kebangsaan sebelum bertanding menunjukkan penghormatan dan kecintaan pada negara."
+ },
+ {
+  "s": "Kasus HOTS",
+  "q": "Tim A menjuarai kompetisi aplikasi tingkat nasional. Tim B yang kalah menyebarkan tuduhan curang tanpa bukti di media sosial dan mengajak memboikot panitia. Sikap tim B yang paling sesuai dengan nasionalisme adalah ...",
+  "o": [
+   "Mengakui hasil, meminta klarifikasi penilaian lewat jalur resmi, lalu meningkatkan kualitas karya.",
+   "Mengundurkan diri dari semua kompetisi nasional.",
+   "Membiarkan isu berkembang agar publik menilai sendiri.",
+   "Terus menyebarkan tuduhan agar panitia dievaluasi publik.",
+   "Membuat kompetisi sendiri khusus untuk kelompoknya."
+  ],
+  "a": 0,
+  "e": "Prinsip prestasi dan kesatuan menuntut sportivitas. Kritik disalurkan lewat jalur resmi dengan bukti. A dan E memperkeruh persatuan; C dan D menghindar dan memecah."
+ }
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Hari 9 sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

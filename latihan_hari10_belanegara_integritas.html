@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 10 — TWK: Bela Negara dan Integritas Antikorupsi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 10 — TWK: Bela Negara dan Integritas Antikorupsi</h1>
+  <p class="sub">16 soal: 6 Bela Negara (5 dari buku, 1 HOTS) dan 10 Integritas Antikorupsi (9 dari buku, 1 HOTS). Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/16</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+ {
+  "s": "Bab Bela Negara",
+  "q": "Butet Manurung memberantas buta huruf dengan mendirikan Sokola Rimba dan menggerakkan hati suku anak dalam untuk belajar membaca, sehingga mereka tidak mudah ditipu oleh oknum. Tindakan tersebut, ditinjau dari pengamalan nilai Pancasila, tergolong dalam bentuk ....",
+  "o": [
+   "Bela negara",
+   "Menggalang persatuan dan kesatuan",
+   "Nasionalisme",
+   "Patriotisme",
+   "Musyawarah mufakat"
+  ],
+  "a": 0,
+  "e": "Mengajarkan membaca membuat masyarakat lebih cerdas dan terlindung dari penipuan; ini wujud nyata bela negara."
+ },
+ {
+  "s": "Bab Bela Negara",
+  "q": "Keikutsertaan warga negara dalam upaya pembelaan negara bagi para siswa dilakukan terutama melalui ....",
+  "o": [
+   "Pendidikan di sekolah yang sesuai dengan tingkatannya",
+   "Pelatihan dasar kemiliteran secara wajib yang dilakukan sekolah",
+   "Pendidikan Kewarganegaraan",
+   "Pengabdian sesuai tingkat usia siswa sekolah",
+   "Pengabdian sebagai calon TNI secara sukarela atau wajib"
+  ],
+  "a": 2,
+  "e": "Bela negara bagi siswa paling tepat melalui pelajaran Pendidikan Pancasila dan Kewarganegaraan."
+ },
+ {
+  "s": "Bab Bela Negara",
+  "q": "Pendidikan bela negara bagi ASN penting dan strategis. Selain untuk pembinaan pertahanan negara, pendidikan itu juga berguna untuk ....",
+  "o": [
+   "Meningkatkan kemampuan menjaga dan mempertahankan NKRI",
+   "Meningkatkan pemahaman ASN dalam mengabdi untuk negara",
+   "Meningkatkan persatuan agar tidak mudah dipecah belah oleh negara lain",
+   "Meningkatkan pengetahuan tentang pentingnya bela negara",
+   "Meningkatkan pemahaman dan penanaman jiwa patriotisme dan cinta tanah air"
+  ],
+  "a": 4,
+  "e": "Pendidikan bela negara bertujuan meningkatkan pemahaman dan penanaman jiwa patriotisme serta cinta tanah air."
+ },
+ {
+  "s": "Bab Bela Negara",
+  "q": "Contoh rasa cinta tanah air yang merupakan perwujudan upaya bela negara adalah ....",
+  "o": [
+   "Menganggap derajat bangsanya lebih unggul, sedangkan bangsa lain lebih rendah",
+   "Mengutamakan penggunaan barang produk dalam negeri karena menggerakkan roda perekonomian domestik",
+   "Lebih baik membeli barang luar negeri daripada membuat sendiri karena ongkosnya lebih mahal",
+   "Mementingkan berita dari bangsa sendiri daripada berita bangsa lain",
+   "Lebih baik mengasingkan diri dari bangsa lain daripada meniru bangsa lain"
+  ],
+  "a": 1,
+  "e": "Mengutamakan produk dalam negeri menggerakkan perekonomian domestik dan merupakan wujud cinta tanah air."
+ },
+ {
+  "s": "Bab Bela Negara",
+  "q": "Pasal 30 ayat 1 UUD 1945 menyebutkan bahwa setiap warga negara wajib ikut serta dalam usaha bela negara. Contoh bela negara yang dapat dilakukan di masyarakat adalah ....",
+  "o": [
+   "Menciptakan lingkungan yang bersih",
+   "Menjaga keamanan lingkungan",
+   "Aktif dalam kegiatan sosial",
+   "Membayar pajak tepat waktu",
+   "Memberikan hukuman kepada para pencuri"
+  ],
+  "a": 3,
+  "e": "Membayar pajak adalah kontribusi tak langsung bagi kesejahteraan masyarakat dan pembangunan bangsa, sehingga termasuk bela negara nonfisik."
+ },
+ {
+  "s": "Kasus HOTS",
+  "q": "Menjelang pemilu beredar hoaks yang memecah belah warga. Sebagai warga atau ASN, tindakan bela negara nonfisik yang paling tepat adalah ...",
+  "o": [
+   "Membagikannya ke grup agar semua waspada.",
+   "Mengabaikannya karena itu urusan militer.",
+   "Memverifikasi lewat sumber resmi, tidak menyebarkan ulang, lalu mengklarifikasi dan melaporkannya dengan data.",
+   "Menutup semua akun media sosial.",
+   "Membalas hoaks dengan hoaks tandingan."
+  ],
+  "a": 2,
+  "e": "Hoaks adalah ancaman nonmiliter (ideologi, politik, teknologi informasi). Bela negara nonfisik berarti menjaga persatuan lewat verifikasi dan klarifikasi. A ikut menyebarkan; B mengabaikan padahal hoaks ancaman nonmiliter; D bukan solusi."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Integritas berdasarkan kompetensi KPK memiliki pengertian ....",
+  "o": [
+   "Kepribadian yang membawa muruah bangsa dan negara sebagai identitas nasional",
+   "Patuh pada kode etik dalam perkataan dan perbuatan",
+   "Bertindak sesuai perkataan dan tindakan sesuai dengan nilai secara konsisten",
+   "Berkepribadian utuh yang merujuk pada nilai moral dan etik",
+   "Mutu, sifat, dan keadaan yang digambarkan secara utuh yang memancarkan kewibawaan"
+  ],
+  "a": 2,
+  "e": "Menurut Modul KPK, integritas adalah bertindak sesuai perkataan dan tindakan sesuai dengan nilai secara konsisten."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Nilai-nilai berikut yang merupakan nilai antikorupsi dalam aspek etos kerja adalah ....",
+  "o": [
+   "Jujur, tanggung jawab, dan adil",
+   "Kerja keras, mandiri, dan sederhana",
+   "Jujur, disiplin, dan tanggung jawab",
+   "Tanggung jawab, peduli, dan mandiri",
+   "Adil, berani, dan peduli"
+  ],
+  "a": 1,
+  "e": "Nilai antikorupsi pada etos kerja: kerja keras, mandiri, dan sederhana."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Sikap yang mencerminkan kesatuan antara pengetahuan, perkataan, dan perilaku adalah sikap ....",
+  "o": [
+   "Jujur",
+   "Bertanggung jawab",
+   "Berani",
+   "Adil",
+   "Disiplin"
+  ],
+  "a": 0,
+  "e": "Jujur adalah sikap yang mencerminkan kesatuan antara pengetahuan, perkataan, dan perilaku."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Berikut yang bukan prinsip untuk mencegah tindakan korupsi adalah ....",
+  "o": [
+   "Kewajaran",
+   "Transparansi",
+   "Akuntabilitas",
+   "Kritis",
+   "Kontrol kebijakan"
+  ],
+  "a": 3,
+  "e": "Lima prinsip antikorupsi: akuntabilitas, transparansi, kewajaran, kebijakan, dan kontrol kebijakan. Kritis bukan prinsip."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Pegawai harus membuka diri terhadap hak masyarakat untuk memperoleh informasi secara jujur, benar, dan tidak diskriminatif. Hal ini sesuai dengan asas ....",
+  "o": [
+   "proporsionalitas",
+   "kepentingan umum",
+   "efektivitas",
+   "tertib penyelenggaraan negara",
+   "keterbukaan"
+  ],
+  "a": 4,
+  "e": "Asas keterbukaan: membuka diri terhadap hak masyarakat memperoleh informasi secara jujur, benar, dan tidak diskriminatif."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Pelaksanaan tugas pelayanan oleh pegawai yang transparan, akuntabel, dan bebas korupsi merupakan wujud integritas ....",
+  "o": [
+   "internal",
+   "eksternal",
+   "proporsional",
+   "struktural",
+   "konseptual"
+  ],
+  "a": 1,
+  "e": "Integritas eksternal tampak pada pelaksanaan tugas pelayanan yang transparan, akuntabel, dan bebas korupsi."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Integritas memiliki fungsi kognitif dan fungsi ... yang berkaitan dengan nurani dan harga diri.",
+  "o": [
+   "emosional",
+   "proporsional",
+   "internal",
+   "afektif",
+   "eksternal"
+  ],
+  "a": 3,
+  "e": "Fungsi kognitif: kecerdasan moral dan wawasan diri. Fungsi afektif: nurani dan harga diri."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Anda menerima honor dan diminta menandatangani kuitansi kosong untuk diisi nominalnya kemudian. Tindakan yang mencerminkan integritas adalah ....",
+  "o": [
+   "Menandatangani agar tidak dianggap menghambat proses",
+   "Menandatangani dan meminta bagian dari selisih nominal",
+   "Menerima honor sesuai nominal yang diterima dan meminta kuitansi yang diisi sesuai nominal tersebut",
+   "Menolak honor dan tidak melaporkan apa pun",
+   "Menandatangani karena petugas lebih berwenang"
+  ],
+  "a": 2,
+  "e": "Integritas berarti jujur dan tidak mau berbuat curang; kuitansi harus sesuai nominal yang diterima."
+ },
+ {
+  "s": "Bab Integritas",
+  "q": "Contoh perilaku yang menunjukkan rendahnya integritas di lingkungan kantor adalah ....",
+  "o": [
+   "datang lebih awal untuk menyiapkan rapat",
+   "menyelesaikan tugas sesuai tenggat",
+   "menolak pemberian dari rekanan",
+   "melaporkan kesalahan sendiri kepada atasan",
+   "mencari alasan ketika terlambat"
+  ],
+  "a": 4,
+  "e": "Mencari alasan untuk menutupi keterlambatan adalah ketidakjujuran dan tanggung jawab yang rendah."
+ },
+ {
+  "s": "Kasus HOTS",
+  "q": "Anda anggota panitia pengadaan. Menjelang pengumuman pemenang tender, seorang vendor mengirim parsel mahal ke rumah Anda dengan pesan \"hanya tanda terima kasih\". Langkah yang paling tepat adalah ...",
+  "o": [
+   "Menolak atau mengembalikannya, mendokumentasikan, melaporkannya lewat unit pengendali gratifikasi atau KPK, serta mengungkap potensi konflik kepentingan.",
+   "Mengembalikannya secara pribadi dan merahasiakannya.",
+   "Menerimanya karena tidak ada yang melihat dan tidak memengaruhi penilaian.",
+   "Menerimanya lalu membagikannya kepada rekan satu tim.",
+   "Memviralkan nama vendor di media sosial."
+  ],
+  "a": 0,
+  "e": "Pemberian terkait jabatan menjelang keputusan adalah gratifikasi. Jalur yang benar: tolak atau laporkan, dokumentasikan, dan hindari konflik kepentingan. B menyembunyikan; C dan D menerima gratifikasi; E bukan jalur resmi."
+ }
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Hari 10 sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

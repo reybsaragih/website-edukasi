@@ -42,18 +42,22 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 const SHEET='https://script.google.com/macros/s/AKfycbzmmAAlS5bmJZAbtbis-hDHnGODbyln3X1tIaSZ4yK8DPQwso8t1DhOnZS8PkqRfrdRjg/exec';
 const HP=/Android|iPhone|iPad|Mobi/i.test(globalThis.navigator?.userAgent||'')?'HP':'Laptop';
 const DETIK=Math.round(6000/110),API='https://api.github.com/repos/reybsaragih/website-edukasi/contents/';
-const TOPIK={1:'TWK: Pancasila',2:'TWK: UUD 1945',3:'TWK: Bhinneka Tunggal Ika',4:'TWK: NKRI (1)',5:'TWK: NKRI (2)',6:'TWK: Sejarah (1)',7:'TWK: Sejarah (2)'};
+const TOPIK={1:'TWK: Pancasila',2:'TWK: UUD 1945',3:'TWK: Bhinneka Tunggal Ika',4:'TWK: NKRI (1)',5:'TWK: NKRI (2)',6:'TWK: Sejarah (1)',7:'TWK: Sejarah (2)',8:'TWK: Sejarah (3)',9:'TWK: Politik Luar Negeri dan Nasionalisme',10:'TWK: Bela Negara dan Integritas',11:'TWK: Bahasa Indonesia',12:'Try out TWK 1'};
 const app=document.getElementById('app'),menu=document.getElementById('menu'),mb=document.getElementById('mb'),mc=document.getElementById('mc');
 let HARI={},U,timer,langsung=false;
 function nav(m){menu.hidden=langsung||!m;mb.hidden=m!=='lain';mc.hidden=m!=='utama'}
+// Daftar file: API GitHub (terbaru) -> salinan terakhir di perangkat -> files.json (cadangan tanpa batas)
+async function daftarFile(){
+ try{const r=await fetch(API);if(!r.ok)throw 0;const l=(await r.json()).map(f=>f.name);try{localStorage.setItem('daftar',JSON.stringify(l))}catch(e){}return l}catch(e){}
+ try{const l=JSON.parse(localStorage.getItem('daftar'));if(Array.isArray(l))return l}catch(e){}
+ const r=await fetch('files.json');if(!r.ok)throw 0;return r.json()}
 async function muat(){
  try{
-  const r=await fetch(API);if(!r.ok)throw 0;
-  for(const f of await r.json()){
-   const m=f.name.match(/hari[_ -]*(\d+).*\.(pdf|html)$/i);if(!m)continue;
-   const h=HARI[+m[1]]||(HARI[+m[1]]={});h[m[2].toLowerCase()==='pdf'?'materi':'soal']=f.name}
+  for(const f of await daftarFile()){
+   const m=f.match(/hari[_ -]*(\d+).*\.(pdf|html)$/i);if(!m)continue;
+   const h=HARI[+m[1]]||(HARI[+m[1]]={});h[m[2].toLowerCase()==='pdf'?'materi':'soal']=f}
   rute();addEventListener('hashchange',rute)
- }catch(e){tampil('<p>Daftar file gagal dimuat. Tunggu beberapa saat lalu muat ulang.</p>')}}
+ }catch(e){tampil('<p>Daftar file gagal dimuat. Periksa koneksi, lalu muat ulang halaman.</p>')}}
 function rute(){const m=location.hash.match(/^#hari-(\d+)$/);langsung=!!(m&&HARI[m[1]]);langsung?folder(+m[1]):beranda()}
 function topik(n){return TOPIK[n]||(HARI[n].materi||HARI[n].soal).replace(/\.\w+$/,'').replace(/^.*?hari[_ -]*\d+[_ -]*/i,'').replace(/_+/g,' ')}
 function baca(){try{return JSON.parse(localStorage.getItem('cpns'))||[]}catch(e){return[]}}
@@ -70,8 +74,9 @@ async function ambil(n){
  return new Function('return '+m[1])()}
 const gagal=()=>tampil('<p>Soal tidak bisa dibaca. Periksa apakah file latihan sudah diunggah dan formatnya sama.</p>');
 async function latihan(n){try{mulai('Hari '+n,await ambil(n))}catch(e){gagal()}}
+// Satu file yang gagal dibaca tidak menggagalkan seluruh try out
 async function tryout(){try{
- const semua=(await Promise.all(Object.keys(HARI).filter(n=>HARI[n].soal).map(ambil))).flat();if(!semua.length)throw 0;
+ const semua=(await Promise.all(Object.keys(HARI).filter(n=>HARI[n].soal).map(n=>ambil(n).catch(()=>[])))).flat();if(!semua.length)throw 0;
  for(let i=semua.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[semua[i],semua[j]]=[semua[j],semua[i]]}
  mulai('Try out TWK',semua.slice(0,30))}catch(e){gagal()}}
 function mulai(judul,Q){

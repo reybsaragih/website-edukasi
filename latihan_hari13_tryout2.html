@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 13 — TWK: Tryout 2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px;white-space:pre-line}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 13 — TWK: Tryout 2</h1>
+  <p class="sub">30 soal campuran TWK. Kunci dan pembahasan mengikuti buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/30</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Pancasila",
+"q": "Pancasila merupakan landasan filosofis, ideologis, dan norma fundamental tertinggi yang menjiwai seluruh proses pembentukan, penerapan, serta penegakan sistem hukum di Indonesia. Dengan demikian maka Pancasila berkedudukan dan berfungsi sebagai ….",
+"o": [
+"Sumber hukum tertinggi yang ada di Indonesia",
+"Sumber dari segala sumber hukum",
+"Sumber hukum dasar paling tinggi",
+"Sumber hukum dasar negara yang tertulis",
+"Sumber hukum dasar negara yang tidak tertulis"
+],
+"a": 1,
+"e": "Pancasila adalah sumber segala sumber hukum negara (Pasal 2 UU 12/2011). Hukum dasar tertulis tertinggi adalah UUD 1945."
+},
+{
+"s": "Pancasila",
+"q": "Pada 1 Juni 1945, saat sidang BPUPK, Sukarno berpidato menyampaikan pemikirannya tentang lima dasar negara Indonesia merdeka yang dinamakan Pancasila. Panca berarti lima dan sila berarti asas atau dasar. Pernyataan yang sesuai dengan kalimat historis tersebut adalah bahwa Pancasila sejak awal diusulkan untuk menjadi ….",
+"o": [
+"Perjanjian luhur bangsa yang mewakili konsensus seluruh rakyat Indonesia saat proklamasi",
+"Pandangan hidup bangsa yang menjadi pedoman perilaku masyarakat dalam kehidupan sehari-hari",
+"Sumber dari segala sumber hukum tertulis yang mendasari pembentukan konstitusi negara",
+"Dasar filsafat negara (philosofische grondslag) yang menjadi pondasi berdirinya Republik Indonesia",
+"Kepribadian bangsa yang membedakan karakter bangsa Indonesia dengan bangsa penjajah"
+],
+"a": 3,
+"e": "Dalam pidato 1 Juni 1945, Sukarno mengusulkan Pancasila sebagai philosofische grondslag (dasar filsafat negara)."
+},
+{
+"s": "Pancasila",
+"q": "Sila pertama Pancasila, yakni Ketuhanan Yang Maha Esa, menekankan pentingnya penghargaan terhadap keberagaman agama dan keyakinan di Indonesia. Dalam konteks kehidupan bermasyarakat yang majemuk, langkah paling tepat untuk mengimplementasikan nilai sila tersebut adalah ....",
+"o": [
+"meningkatkan kesadaran tentang pentingnya toleransi antarumat beragama melalui pendidikan di sekolah",
+"mengurangi interaksi dengan umat agama lain agar tidak terjadi konflik antar umat beragam",
+"melaksanakan ibadah secara Bersama-sama antar umat beragama agar tercipta kerukunan antar umat beragama",
+"mendorong masyarakat agar saling menghormati dan menjaga kerukunan saat merayakan hari besar agama masing-masing",
+"menetapkan hari libur nasional yang mencakup seluruh perayaan hari besar agama yang ada di Indonesia"
+],
+"a": 3,
+"e": "Saling menghormati dan rukun saat hari besar agama adalah toleransi nyata di masyarakat tanpa mencampuradukkan ibadah."
+},
+{
+"s": "Pancasila",
+"q": "Perhatikan sikap-sikap berikut ini!\n1) Tidak bersikap sewenang-wenang terhadap teman sendiri\n2) Tidak mencontek saat ujian sekolah\n3) Belajar dengan giat\n4) Gemar membantu teman-temannya yang berada dalam kesusahan\n5) Menerapkan hidup sederahan dan rajin menabung\nImplementasi nilai keadilan sosial terdapat pada nomor ….",
+"o": [
+"1, 2 dan 3",
+"1, 3 dan 4",
+"2, 3 dan 4",
+"2, 3 dan 5",
+"3, 4 dan 5"
+],
+"a": 3,
+"e": "Menurut buku: tidak mencontek, belajar giat, dan hidup sederhana mencerminkan sila ke-5. Nomor 1 dan 4 condong ke sila ke-2."
+},
+{
+"s": "Pancasila",
+"q": "Bhineka Tunggal ika mengandung makna bahwa perbedaan yang ada seharusnya tidak menjadi suatu hal yang patut untuk dibesar-besarkan ataupun dipertentangkan, namun ....",
+"o": [
+"dicari upaya untuk membuat keseragaman",
+"didiskusikan kekurangan dan kelebihannya",
+"ditentukan kelompok mayoritas dan minoritasnya",
+"dipelajari faktor penyebab yang membuat perbedaan",
+"diupayakan dicari titik temu dan dibuat kesepakatan bersama"
+],
+"a": 4,
+"e": "Perbedaan tidak dipertentangkan, melainkan dicari titik temu dan disepakati bersama."
+},
+{
+"s": "Pancasila",
+"q": "Persatuan dalam keberagaman harus dipahami oleh setiap warga masyarakat agar dapat mewujudkan hal-hal berikut ini, kecuali ….",
+"o": [
+"Pembangunan berjalan lancar",
+"Pergaulan antarsesama yang lebih akrab",
+"Kehidupan yang serasi, selaras, dan seimbang",
+"Perbedaan yang ada tidak menjadi sumber masalah",
+"Terbentuknya satu masyarakat yang sama ras, agama, suku, dan Bahasa"
+],
+"a": 4,
+"e": "Persatuan dalam keberagaman tidak bertujuan menyeragamkan ras, agama, suku, dan bahasa."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Indonesia adalah negara kesatuan yang berbentuk republik. Makna bentuk negara kesatuan adalah ....",
+"o": [
+"wilayah negara tersusun dari beberapa negara bagian yang tidak berdaulat",
+"beranggotakan kumpulan negara-negara berdaulat yang bersedia bergabung",
+"kekuasaan untuk mengatur seluruh daerah berada di tangan pemerintah pusat",
+"adanya penyerahan sebagian kewenangan kepada pemerintah pusat oleh daerah",
+"daerah dapat membentuk pemerintahan sendiri yang otonom"
+],
+"a": 2,
+"e": "Dalam negara kesatuan, kekuasaan tertinggi ada pada pemerintah pusat. Otonomi daerah hanya pelimpahan wewenang."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Contoh sikap yang bisa dilakukan sebagai pengamalan pokok pikiran keempat pembukaan UUD 1945 antara lain....",
+"o": [
+"Tidak memaksakan kehendak dan pendapat kepada orang lain.",
+"Tidak rasis serta membanding-bandingkan sesuatu.",
+"Menanamkan sikap dan nilai toleransi.",
+"Menanamkan sikap menghargai pendapat orang lain.",
+"Menjaga serta merawat makhluk dan semua ciptaan Tuhan."
+],
+"a": 4,
+"e": "Pokok pikiran keempat: Ketuhanan menurut dasar kemanusiaan yang adil dan beradab (sila 1 dan 2)."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Berdasarkan pasal 28E ayat 1 UUD NRI tahun 1945 yang menyatakan: “setiap orang bebas … memilih tempat tinggal di wilayah negara dan meninggalkannya, serta berhak kembali”, bermakna..",
+"o": [
+"Jika ada warga negara yang ingin bepergian ke luar negeri dapat melakukannya kapan saja dan dapat tinggal di mana saja",
+"Warga negara yang tinggal di wilayah Indonesia dapat bolak-balik ke wilayah negara lain yang penting memiliki domisili di Indonesia",
+"Setiap orang dapat tinggal di wilayah Indonesia maupun meninggalkan dan dalam waktu tertentu dapat kembali selama melaporkan keberadaannya di luar negeri",
+"Orang yang tinggal di Indonesia dapat memilih dan meninggalkan wilayah tanpa surat izin tugas resmi dari negara dan ssewaktu dapat kembali lagi",
+"Apabila ada orang ingin tinggal di Indonesia maka dapat diberi kemudahan untuk meninggalkan maupun Kembali"
+],
+"a": 3,
+"e": "Menurut buku: kebebasan bergerak adalah hak dasar, sehingga tidak memerlukan surat izin tugas dari negara untuk pergi dan kembali."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Dalam UUD 1945, disebutkan bahwa Mahkamah Agung berwenang untuk memberikan pertimbangan kepada presiden dalam hal grasi dan rehabilitasi. Namun, keputusan akhir tetap berada di tangan presiden. Kenapa Presiden perlu pertimbangan MA dalam memberikan grasi?",
+"o": [
+"Mahkamah Agung hanya berfungsi sebagai penasihat tanpa kewenangan mengikat dalam keputusan hukum presiden.",
+"Presiden memiliki otoritas mutlak dalam pemberian grasi, amnesti, abolisi, dan rehabilitasi.",
+"Pertimbangan Mahkamah Agung bersifat fakultatif dan tidak selalu diikuti oleh presiden",
+"Mahkamah Agung memiliki peran penting dalam mempengaruhi keputusan akhir presiden, meskipun tidak mengikat.",
+"Keputusan hukum tertinggi di Negara ini tetap berada di tangan eksekutif meskipun ada pengaruh dari yudikatif."
+],
+"a": 3,
+"e": "Pertimbangan MA (Pasal 14 ayat 1) menjadi masukan yudisial yang penting, walau tidak mengikat Presiden."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Presiden dan wakil presiden memegang jabatan selama lima tahun dan sesudahnya dapat dipilih kembali dalam jabatan yang sama. Hal tersebut diatur pada pasal 7 dalam UUD NRI tahun 1945. Kenapa masa jabatan Presiden harus dibatasi?",
+"o": [
+"Menjadikan pemerintah yang adil dalam konstitusi negara.",
+"Menegasan bahwa presiden memiliki masa jabatan 5 tahun.",
+"Mencegah terjadinya penyalahgunaan kekuasaan",
+"Menegakkan demokrasi yang amanah, jujur, dan terpercaya.",
+"Memberikan kesempatan yang sama untuk menjadi presiden."
+],
+"a": 2,
+"e": "Pembatasan masa jabatan bertujuan mencegah penyalahgunaan dan pemusatan kekuasaan."
+},
+{
+"s": "UUD 1945 & NKRI",
+"q": "Mengapa perselisihan hasil pemilihan umum diselesaikan oleh MK bukan oleh KPU dan Panwaslu, padahal dalam praktiknya pernah terjadi kasus penyalahgunaan wewenang tersebut oleh Ketua MK?",
+"o": [
+"KPU dan Panwaslu tidak dapat menyelesaikan perselisihan hasil pemilu.",
+"Memastikan bahwa sengketa hasil pemilu diputuskan secara adil dan tanpa campur tangan politik.",
+"Sengketa hasil pemilu harus diselesaikan secepatnya agar jalannya pemerintahan tidak terhambat.",
+"Untuk mencegah terjadinya kerusuhan konflik antar partai politik yang mengikuti pemilihan umum.",
+"Pemilihan umum merupakan mekanisme yang memerlukan kepastian hukum yang mengikat."
+],
+"a": 1,
+"e": "MK (Pasal 24C) adalah peradilan yang berada di luar penyelenggara dan peserta pemilu, sehingga diharapkan adil dan bebas campur tangan politik."
+},
+{
+"s": "Bela Negara",
+"q": "Perhatikan poin-poin berikut ini!\n1) Aktif dalam kegiatan siskamling di lingkungan sekitar\n2) Mengikuti kegiatan pramuka dan upacara bendera di sekolah\n3) Aktif dalam kegiatan gotong royong di lingkungan tempat tinggal\n4) Menjadi relawan korban bencana alam\n5) Pengabdian menjadi guru di daerah terpencil di Indonesia\n6) Menjadi atlet mewakili Indonesia di ajang internasional\nUpaya bela negara yang bisa dilakukan warga negara di lingkungan Masyarakat adalah ….",
+"o": [
+"1, 2 dan 3",
+"1, 3 dan 4",
+"2, 3 dan 4",
+"2, 3 dan 5",
+"4, 5 dan 6"
+],
+"a": 1,
+"e": "Lingkup masyarakat: siskamling, gotong royong, dan relawan bencana. Pramuka dan upacara termasuk lingkup sekolah."
+},
+{
+"s": "Bela Negara",
+"q": "Perhatiakan poin-poin berikut ini!\n1) Aktif dalam kegiatan pemberdayaan masyarakat\n2) Saling tenggang rasa dan tepa selira\n3) Menjadi aktivis Gerakan Hak Asasi Manusia (HAM)\n4) Mendukung dan memberikan bantuan modal kepada pelaku UMKM\n5) Menggunakan hak pilihnya saat pemilu\nUpaya bela negara dalam rangka menciptakan nilai keadilan dalam kehidupan bermasyarakat, berbangsa dan bernegara ditunjukkan oleh nomor?",
+"o": [
+"1 dan 2",
+"1 dan 3",
+"1 dan 4",
+"2 dan 4",
+"4 dan 5"
+],
+"a": 2,
+"e": "Nomor 1 (pemberdayaan masyarakat) dan 4 (modal UMKM) mewujudkan keadilan sosial. Catatan: buku menandai B (1 dan 3), tetapi pembahasannya sendiri menggolongkan nomor 3 ke sila ke-2. Jawaban yang konsisten adalah C."
+},
+{
+"s": "Bela Negara",
+"q": "Pasal 27 Ayat 1 mengamanatkan bahwa segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan serta wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya. Berikut yang bukan merupakan upaya bela negara sesuai pasal tersebut adalah....",
+"o": [
+"Mematuhi arahan kepala desa terkait kesadaran menjaga lingkungan.",
+"Memahami dan menaati peraturan lalu lintas.",
+"Setia dan taat kepada Pancasila.",
+"Taat membayar pajak.",
+"Menjaga keamanan dan ketertiban lingkungan sekitar melalui kegiatan pos kamling"
+],
+"a": 2,
+"e": "Pasal 27 ayat 1 berfokus pada ketaatan hukum dan pemerintahan. Setia pada Pancasila lebih ke ranah ideologi."
+},
+{
+"s": "Bela Negara",
+"q": "Usaha pertahanan dan keamanan negara tidak hanya menjadi taggungjawab anggota militer, namun juga menjadi kewajiban seluruh warga negara. Mengapa partisipasi warga negara dalam sistem pertahanan dan keamanan negara sangat penting?",
+"o": [
+"Untuk meningkatkan kekuatan militer secara langsung.",
+"Untuk memperluas wilayah kekuasaan negara.",
+"Untuk menjamin keberlanjutan pembangunan nasional.",
+"Untuk menegakkan hegemoni negara dalam politik internasional.",
+"Untuk memberikan kontribusi finansial bagi anggaran pertahanan."
+],
+"a": 2,
+"e": "Keamanan yang dijaga bersama adalah prasyarat keberlanjutan pembangunan nasional."
+},
+{
+"s": "Bela Negara",
+"q": "Salah satu bentuk upaya bela negara yang dilakukan Indonesia dalam sejarah adalah melalui Operasi Seroja pada tahun 1975, yang bertujuan untuk mempertahankan integrasi wilayah Timor Timur ke dalam NKRI. Upaya bela negara dalam konteks tersebut mencerminkan sikap …",
+"o": [
+"Menjaga keutuhan wilayah NKRI dari ancaman separatisme",
+"Menjaga keutuhan wilayah NKRI dengan kerja sama internasional untuk memperkuat diplomasi",
+"Menyelesaikan konflik melalui jalur referendum dan negosiasi untuk menjaga keutuhan wilayah NKRI",
+"Menolak campur tangan asing dalam urusan keutuhan wilayah NKRI",
+"Menegakkan supremasi hukum dalam wilayah perbatasan untuk menjaga keutuhan wilayah NKRI"
+],
+"a": 0,
+"e": "Menurut buku: Operasi Seroja dipandang sebagai upaya menjaga keutuhan wilayah dari ancaman separatisme."
+},
+{
+"s": "Nasionalisme",
+"q": "Perhatikan sikap-sikap berikut ini:\n1) Menolak seluruh produk asing yang ada di Indonesia\n2) Membayar pajak dengan tertib\n3) Mengurangi import barang dan meningkatkan eksport barang\n4) Meningkatkan subsidi bagi masyarakat kurang mampu\n5) Menggunakan produk lokal\nSikap nasionalisme yang merupakan cerminan semangat masyarakat untuk ikut serta dalam membangun perekonomian negara ditunjukkan oleh nomor….",
+"o": [
+"1 dan 2",
+"1 dan 3",
+"2 dan 4",
+"2 dan 5",
+"3 dan 5"
+],
+"a": 3,
+"e": "Membayar pajak dan memakai produk lokal adalah partisipasi ekonomi yang bisa dilakukan warga sendiri."
+},
+{
+"s": "Nasionalisme",
+"q": "Sumpah pemuda menjadi faktor pendorong yang sangat penting dalam perkembangan nasionalisme di Indonesia, karena….",
+"o": [
+"Sumpah pemuda menyatukan berbagai Bahasa daerah menjadi satu Bahasa yaitu Bahasa Indonesia",
+"Sumpah pemuda menunjukkan kebulatan tekad pemuda untuk bersatu dalam meraih kemerdekaan",
+"Sumpah pemuda merupakan gerakan para pemuda Indonesia pada masa itu",
+"Sumpah pemuda menumbuhkan keinginan kuat untuk merebut kemerdekaan dari para penjajah",
+"Sumpah pemuda menyadarkan para pemuda untuk melawan penjajah saat itu"
+],
+"a": 1,
+"e": "Sumpah Pemuda menunjukkan tekad bersatu melampaui kedaerahan untuk meraih kemerdekaan."
+},
+{
+"s": "Nasionalisme",
+"q": "Pasal 28 setelah amandamen menjamin hak asasi manusia seluruhnya. Salah satu hak asasi yang diatur adalah bahwa setiap orang berhak atas kebebasan berserikat, berkumpul dan mengeluarkan pendapat. Sikap nasionalisme yang sesuai dengan pasal tersbebut adalah",
+"o": [
+"Rivan tak gentar untuk berjuang mengharumkan nama Indonesia meskipun banyak yang membullynya",
+"Warga desa Sekar Arum melaksanakan rapat untuk persiapan peringatan perayaan HUT RI",
+"Warga desa Sekar Arum berdemo menolak aliran kepercayaan yang ada di desanya",
+"Pak Rudi sebagai ketua RT merasa kecewa karena pendapatnya saat rapat ditolak oleh warga",
+"Bu Rika mengikuti Upacara Bendera menggunakan pakaian adat sesuai arahan dari Kepala Sekolah"
+],
+"a": 1,
+"e": "Rapat warga adalah wujud hak berkumpul dan mengeluarkan pendapat (Pasal 28E ayat 3)."
+},
+{
+"s": "Nasionalisme",
+"q": "Keberagaman masyarakat Indonesia menjadi aset yang tidak di miliki oleh bangsa lain, namun hal itu juga menimbulkan potensi ancaman terhadap nasionalisme masyarakat. Berikut yang bukan ancaman keberagaman terhadap memudarnya nasionalisme masyarakat adalah….",
+"o": [
+"Konflik antaretnis",
+"Kesenjangan ekonomi",
+"Gerakan separatism",
+"Perilaku intoleran",
+"Sikap inklusif"
+],
+"a": 4,
+"e": "Sikap inklusif justru memperkuat persatuan. Catatan: buku menyorot D dan E, tetapi pembahasannya menyatakan jawabannya E."
+},
+{
+"s": "Integritas",
+"q": "Cut Nyak Dhien adalah seorang pejuang wanita dari Aceh yang dikenal dengan integritas yang tinggi. Setelah suaminya, Teuku Umar, gugur dalam pertempuran, ia tetap melanjutkan perjuangan dengan memimpin pasukan gerilya. Meskipun menghadapi berbagai kesulitan, termasuk kondisi fisik yang semakin melemah akibat usia dan penyakit, Cut Nyak Dhien tidak pernah menyerah. Ia terus memimpin pasukannya dengan strategi yang cerdas dan semangat yang tak tergoyahkan. Akhirnya, karena kondisi kesehatannya yang semakin memburuk, ia tertangkap oleh Belanda dan diasingkan ke Sumedang, Jawa Barat. Namun, semangat perjuangannya tetap dikenang sebagai simbol perlawanan terutama bagi para perempuan dan generasi muda saat ini.\nApa nilai integritas yang ditunjukkan oleh Cut Nyak Dhien dalam perjuangannya?",
+"o": [
+"Pemimpin yang memiliki semangat perjuangan tinggi",
+"Keteguhan hati yang kuat dalam menghadapi penjajah",
+"Kesabaran dalam menghadapi penjajah",
+"Kepemimpinan yang mengutamakan keselamatan pasukannya",
+"Pemimpin yang cerdas dalam memimpin pasukan melawan penjajah"
+],
+"a": 1,
+"e": "Ia tidak menyerah walau sakit dan menua: keteguhan hati."
+},
+{
+"s": "Integritas",
+"q": "Cut Nyak Dhien adalah seorang pejuang wanita dari Aceh yang dikenal dengan integritas yang tinggi. Setelah suaminya, Teuku Umar, gugur dalam pertempuran, ia tetap melanjutkan perjuangan dengan memimpin pasukan gerilya. Meskipun menghadapi berbagai kesulitan, termasuk kondisi fisik yang semakin melemah akibat usia dan penyakit, Cut Nyak Dhien tidak pernah menyerah. Ia terus memimpin pasukannya dengan strategi yang cerdas dan semangat yang tak tergoyahkan. Akhirnya, karena kondisi kesehatannya yang semakin memburuk, ia tertangkap oleh Belanda dan diasingkan ke Sumedang, Jawa Barat. Namun, semangat perjuangannya tetap dikenang sebagai simbol perlawanan terutama bagi para perempuan dan generasi muda saat ini.\nBagaimana generasi muda saat ini dapat meneladani sikap integritas Cut Nyak Dhien?",
+"o": [
+"Peduli dan membantu masyarakat yang sedang kesusahan",
+"Senantiasa membela kepentingan masyarakat, bangsa, dan negara",
+"Tidak gentar dalam menghadapi musuh di medan perang",
+"Memperjuangkan persamaan hak-hak perempuan dalam memajukan bangsa dan negara",
+"Melaksanakan kewajiban sebagai warga negara dengan penuh tanggungjawab"
+],
+"a": 1,
+"e": "Di masa kini, teladan itu diwujudkan dengan membela kepentingan masyarakat, bangsa, dan negara."
+},
+{
+"s": "Integritas",
+"q": "Karena aktivitas politiknya, Bung Karno terus dikejar pemerintah kolonial Belanda dan beberapa kali dipenjara dan diasingkan. Sosok Bung Karno kemudian sangat mengemuka dalam pergerakan nasional hingga akhirnya menjadi orang yang memproklamasikan kemerdekaan Indonesia pada 17 Agustus 1945. Ia pun lantas menjadi presiden pertama Republik Indonesia. Sikap integritas bung karno adalah ….",
+"o": [
+"Mandiri dan tanggungjawab",
+"Tanggungjawab dan disiplin",
+"Disiplin dan kerja keras",
+"Kerja keras dan tanggungjawab",
+"Jujur dan tanggungjawab"
+],
+"a": 3,
+"e": "Perjuangan tanpa lelah menunjukkan kerja keras, dan menuntaskan amanah menunjukkan tanggung jawab."
+},
+{
+"s": "Integritas",
+"q": "M Natsir adalah salah satu tokoh bangsa yang memiliki integritas tinggi. Ia pantang menerima pemberian seseorang dan lebih suka memenuhi kebutuhan hidup dengan perjuangannya sendiri. Bertahun-tahun, Natsir tak malu nenumpang di paviliun rumah Prawoto Mangkusasmito. Dia pun sempat menumpang di rumah H. Agus Salim. Sikap integritas dalam diri M Natsir bisa diteladani dengan?",
+"o": [
+"Sabar dalam menghadapi berbagai kesulitan hidup.",
+"Selalu berusaha untuk tidak bergantung dengan orang lain.",
+"Menjalankan Amanah yang diberikan dengan penuh tanggungjawab.",
+"Tidak ragu dalam mengambil segala keputusan hidup.",
+"Hidup dengan bersahaja dan tidak berlebih-lebihan."
+],
+"a": 1,
+"e": "Ia pantang menerima pemberian dan memenuhi kebutuhan dengan usaha sendiri: mandiri."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Penurunan prevalensi stunting masih menjadi salah satu fokus utama dalam agenda pembangunan kesehatan nasional di Indonesia. (2) Berdasarkan hasil Survei Status Gizi Indonesia (SSGI) terbaru, angka stunting nasional mengalami penurunan, meskipun lajunya belum sepenuhnya mencapai target yang ditetapkan oleh pemerintah pusat. (3) Permasalahan gizi kronis ini tidak hanya berdampak pada gangguan pertumbuhan fisik balita, tetapi juga berpotensi menghambat perkembangan kognitif generasi penerus bangsa secara jangka panjang. (4) Merespons hal tersebut, pemerintah terus berupaya melakukan intervensi spesifik dan sensitif, yang salah satunya diwujudkan melalui program pemberian makanan tambahan serta peningkatan fasilitas sanitasi lingkungan. (5) Selain itu, edukasi berkelanjutan kepada calon pengantin dan ibu hamil dinilai sangat esensial untuk mencegah malnutrisi sejak fase hulu. (6) Sayangnya, minimnya literasi gizi di kalangan masyarakat, khususnya di pedesaan, sering kali menjadi batu sandungan dalam implementasi kebijakan tersebut. (7) Oleh sebab itu, sinergi lintas sektor mulai dari kementerian, pemerintah daerah, hingga pihak swasta harus terus diakselerasi demi mewujudkan generasi emas Indonesia yang sehat dan cerdas. (Sumber: Adaptasi dari artikel resmi Kementerian Kesehatan RI — sehatnegeriku.kemkes.go.id)\nGagasan utama paragraf di atas adalah...",
+"o": [
+"Laporan hasil Survei Status Gizi Indonesia (SSGI) terkait penurunan angka balita kerdil di berbagai daerah.",
+"Dampak buruk kondisi stunting terhadap pertumbuhan fisik dan perkembangan kognitif anak usia dini.",
+"Tantangan kurangnya literasi gizi di kalangan masyarakat pedesaan dalam menyukseskan program pemerintah.",
+"Pentingnya sinergi lintas sektor dan intervensi berkelanjutan untuk menurunkan angka stunting di Indonesia.",
+"Peran penting edukasi gizi bagi calon pengantin dan ibu hamil sebagai langkah pencegahan malnutrisi dari hulu."
+],
+"a": 3,
+"e": "Kalimat penutup menegaskan sinergi lintas sektor, didukung intervensi pada kalimat sebelumnya."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Penurunan prevalensi stunting masih menjadi salah satu fokus utama dalam agenda pembangunan kesehatan nasional di Indonesia. (2) Berdasarkan hasil Survei Status Gizi Indonesia (SSGI) terbaru, angka stunting nasional mengalami penurunan, meskipun lajunya belum sepenuhnya mencapai target yang ditetapkan oleh pemerintah pusat. (3) Permasalahan gizi kronis ini tidak hanya berdampak pada gangguan pertumbuhan fisik balita, tetapi juga berpotensi menghambat perkembangan kognitif generasi penerus bangsa secara jangka panjang. (4) Merespons hal tersebut, pemerintah terus berupaya melakukan intervensi spesifik dan sensitif, yang salah satunya diwujudkan melalui program pemberian makanan tambahan serta peningkatan fasilitas sanitasi lingkungan. (5) Selain itu, edukasi berkelanjutan kepada calon pengantin dan ibu hamil dinilai sangat esensial untuk mencegah malnutrisi sejak fase hulu. (6) Sayangnya, minimnya literasi gizi di kalangan masyarakat, khususnya di pedesaan, sering kali menjadi batu sandungan dalam implementasi kebijakan tersebut. (7) Oleh sebab itu, sinergi lintas sektor mulai dari kementerian, pemerintah daerah, hingga pihak swasta harus terus diakselerasi demi mewujudkan generasi emas Indonesia yang sehat dan cerdas. (Sumber: Adaptasi dari artikel resmi Kementerian Kesehatan RI — sehatnegeriku.kemkes.go.id)\nPernyataan yang sesuai dengan teks di atas adalah…",
+"o": [
+"Pemerintah telah berhasil melampaui target penurunan angka stunting nasional berdasarkan hasil survei SSGI terbaru.",
+"Kondisi gizi kronis pada balita hanya memberikan dampak jangka pendek pada terhambatnya pertumbuhan tinggi badan balita.",
+"Pemberian edukasi kepada calon pengantin merupakan satu-satunya cara pemerintah untuk mengatasi masalah kesehatan balita.",
+"Rendahnya literasi gizi pada masyarakat pedesaan merupakan salah satu hambatan dalam penerapan kebijakan penurunan stunting.",
+"Pihak swasta tidak dilibatkan sama sekali dalam upaya percepatan penurunan prevalensi stunting karena itu tugas pemerintah daerah."
+],
+"a": 3,
+"e": "Kalimat (6) menyebut minimnya literasi gizi sebagai batu sandungan."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Penurunan prevalensi stunting masih menjadi salah satu fokus utama dalam agenda pembangunan kesehatan nasional di Indonesia. (2) Berdasarkan hasil Survei Status Gizi Indonesia (SSGI) terbaru, angka stunting nasional mengalami penurunan, meskipun lajunya belum sepenuhnya mencapai target yang ditetapkan oleh pemerintah pusat. (3) Permasalahan gizi kronis ini tidak hanya berdampak pada gangguan pertumbuhan fisik balita, tetapi juga berpotensi menghambat perkembangan kognitif generasi penerus bangsa secara jangka panjang. (4) Merespons hal tersebut, pemerintah terus berupaya melakukan intervensi spesifik dan sensitif, yang salah satunya diwujudkan melalui program pemberian makanan tambahan serta peningkatan fasilitas sanitasi lingkungan. (5) Selain itu, edukasi berkelanjutan kepada calon pengantin dan ibu hamil dinilai sangat esensial untuk mencegah malnutrisi sejak fase hulu. (6) Sayangnya, minimnya literasi gizi di kalangan masyarakat, khususnya di pedesaan, sering kali menjadi batu sandungan dalam implementasi kebijakan tersebut. (7) Oleh sebab itu, sinergi lintas sektor mulai dari kementerian, pemerintah daerah, hingga pihak swasta harus terus diakselerasi demi mewujudkan generasi emas Indonesia yang sehat dan cerdas. (Sumber: Adaptasi dari artikel resmi Kementerian Kesehatan RI — sehatnegeriku.kemkes.go.id)\nBerdasarkan teks tersebut, kata \"diakselerasi\" pada kalimat ketujuh bermakna...",
+"o": [
+"Disegerakan",
+"Dipercepat",
+"Dimaksimalkan",
+"Dikejar",
+"Dilaporkan"
+],
+"a": 1,
+"e": "Akselerasi berarti percepatan, jadi diakselerasi berarti dipercepat."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Hobi merawat tanaman hias di rumah rupanya dapat dikembangkan menjadi ide bisnis dengan modal yang terjangkau, terutama bagi para pencinta tanaman. Tanaman hias tidak hanya berfungsi untuk memperindah halaman, tetapi juga bisa menyejukkan pandangan mata. Umumnya, orang menanam tanaman hias sekadar untuk mengisi waktu luang atau meredakan stres, padahal sebetulnya ada peluang bisnis menjanjikan di balik hal tersebut. Contoh peluang bisnis tersebut adalah membuka jasa pembuatan terrarium atau taman mini dalam kaca. Pencinta tanaman dapat membuat konten video tutorial merangkai terrarium, membagikan tips perawatan, hingga merekomendasikan jenis tanaman yang cocok. Saat membuat konten, mereka juga bisa memamerkan pot-pot unik atau rak tanaman yang estetik. Pencinta tanaman pun bisa mendapatkan sumber pendapatan baru apabila ia juga menjual pot dan rak tanaman tersebut. Jika tidak bisa memproduksi pot dan rak sendiri, pencinta tanaman harus bisa mencari perajin lokal yang menjual barang-barang tersebut dengan harga miring agar ia tetap mendapat keuntungan saat menjual kembali produknya. Selain pot dan rak, pencinta tanaman juga bisa mendapat pendapatan tambahan dengan menjual bibit tanaman hias atau pupuk organik. Menjual bibit dan pupuk juga bisa dilakukan dengan modal yang tidak besar. Dengan melakukan hal-hal tersebut, pencinta tanaman dapat meraup cuan sambil menjalani hobi yang disenanginya.\nTanggapan berupa opini yang sesuai dengan teks tersebut adalah …",
+"o": [
+"Saat ini, pencinta tanaman hias dapat memulai usaha pembuatan terrarium dengan modal yang terjangkau.",
+"Salah satu ide bisnis yang paling murah dan mudah untuk pencinta tanaman hias adalah menjual pupuk organik.",
+"Sebaiknya, pencinta tanaman hias jeli memanfaatkan hobinya menjadi peluang usaha yang disesuaikan dengan ketersediaan modal dan kemampuannya.",
+"Banyaknya peluang bisnis di bidang pertanian membuat banyak pencinta tanaman hias beralih profesi menjadi pembuat konten video tutorial.",
+"Hanya pencinta tanaman bermodal besar yang dapat bekerja sama dengan perajin lokal untuk menjual pot-pot estetik."
+],
+"a": 2,
+"e": "Opini ditandai penilaian atau saran, misalnya kata \"sebaiknya\"."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Perbaiki kalimat di bawah ini agar menjadi kalimat efektif dan baku!\n\"Walaupun pemerintah telah mensosialisasikan aturan baru tersebut, tetapi banyak masyarakat di berbagai daerah-daerah masih belum perduli terhadap himbauan itu.“",
+"o": [
+"Walaupun pemerintah telah menyosialisasikan aturan baru tersebut, banyak masyarakat di berbagai daerah masih belum peduli terhadap imbauan itu.",
+"Walaupun pemerintah telah mensosialisasikan aturan baru tersebut, banyak masyarakat di berbagai daerah masih belum perduli terhadap himbauan itu.",
+"Pemerintah telah menyosialisasikan aturan baru tersebut, tetapi banyak masyarakat di berbagai daerah-daerah masih belum peduli terhadap himbauan itu.",
+"Walaupun pemerintah telah mensosialisasikan aturan baru tersebut, tetapi banyak masyarakat di berbagai daerah masih belum peduli terhadap imbauan itu.",
+"Walaupun pemerintah telah menyosialisasikan aturan baru tersebut, tetapi banyak masyarakat di berbagai daerah masih belum perduli terhadap imbauan itu."
+],
+"a": 0,
+"e": "Baku: menyosialisasikan, peduli, imbauan. Tidak memakai \"walaupun ... tetapi\" atau \"daerah-daerah\"."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi TWK sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

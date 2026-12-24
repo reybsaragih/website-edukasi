@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 14 — TWK: Try Out Part A</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px;white-space:pre-line}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 14 — TWK: Try Out Part A</h1>
+  <p class="sub">25 soal campuran TWK, 5 per unsur. Kunci dan pembahasan disusun sendiri, bukan kunci resmi.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/25</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Bahasa Indonesia",
+"q": "Dalam beberapa tahun terakhir, usaha kecil dan menengah (UKM) di Indonesia telah mengalami pertumbuhan yang signifikan, berkat dukungan pemerintah dan inovasi teknologi. Para pengusaha muda mulai memanfaatkan platform digital untuk memasarkan produk mereka ke pasar yang lebih luas. Di samping itu, kemajuan teknologi juga memungkinkan mereka untuk meningkatkan efisiensi operasional, sehingga mampu bersaing dengan perusahaan besar. Dengan akses yang lebih mudah terhadap pembiayaan dan bimbingan, banyak UKM yang berhasil berkembang pesat dan memberikan kontribusi yang berarti bagi perekonomian nasional. Oleh karena itu, UKM kini menjadi salah satu pilar penting dalam memperkuat ekonomi Indonesia.\nIde pokok paragraf tersebut adalah ...",
+"o": [
+"UKM di Indonesia mengalami pertumbuhan signifikan berkat dukungan pemerintah.",
+"Inovasi teknologi membantu UKM bersaing dengan perusahaan besar.",
+"Banyak UKM berhasil berkembang pesat dan memberikan kontribusi bagi perekonomian nasional.",
+"UKM menjadi pilar penting dalam memperkuat ekonomi Indonesia.",
+"Pengusaha muda memanfaatkan platform digital untuk memasarkan produk mereka."
+],
+"a": 3,
+"e": "Kalimat penutup berawalan \"Oleh karena itu\" merangkum paragraf: UKM adalah pilar ekonomi (pola induktif)."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Udara segar sangat penting bagi kesehatan manusia. (2) Ketika kualitas udara menurun, berbagai penyakit pernapasan bisa muncul, seperti asma dan bronkitis. (3) Selain itu, polusi udara juga dapat menyebabkan masalah kesehatan jangka panjang seperti kanker paru-paru. (4) Oleh karena itu, menjaga kebersihan udara di sekitar kita merupakan langkah penting untuk mencegah berbagai penyakit tersebut. (5) Kualitas udara yang segar berperan besar dalam menjaga kesehatan masyarakat.\nKalimat utama paragraf tersebut ada pada kalimat …",
+"o": [
+"1",
+"2 dan 3",
+"4",
+"5",
+"1 dan 5"
+],
+"a": 4,
+"e": "Kalimat 1 dan 5 sama-sama menegaskan pentingnya udara segar bagi kesehatan, sehingga paragraf berpola campuran."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Olahraga rutin memiliki banyak manfaat bagi kesehatan tubuh, termasuk meningkatkan fungsi jantung dan paru-paru. Namun, berolahraga secara berlebihan juga dapat berdampak negatif bagi kesehatan. Menurut para ahli, olahraga yang berlebihan dapat menyebabkan kelelahan kronis, gangguan tidur, dan penurunan sistem kekebalan tubuh. Selain itu, olahraga berlebihan juga dapat menyebabkan cedera otot dan sendi yang serius, terutama jika tidak diimbangi dengan istirahat yang cukup. Oleh karena itu, penting bagi setiap individu untuk mengatur intensitas dan durasi olahraga sesuai dengan kondisi tubuh mereka. Frekuensi olahraga yang disarankan adalah sekitar 150 menit per minggu dengan intensitas sedang.\nApa gagasan utama paragraf di atas ...",
+"o": [
+"Olahraga rutin memiliki banyak manfaat bagi kesehatan tubuh, termasuk meningkatkan fungsi jantung dan paru-paru.",
+"Berolahraga secara berlebihan dapat menyebabkan kelelahan kronis dan gangguan tidur.",
+"Penting bagi setiap individu untuk mengatur intensitas dan durasi olahraga sesuai dengan kondisi tubuh.",
+"Frekuensi olahraga yang disarankan adalah sekitar 150 menit per minggu dengan intensitas sedang.",
+"Olahraga yang berlebihan dapat berdampak negatif bagi kesehatan."
+],
+"a": 2,
+"e": "Simpulan ada pada kalimat \"Oleh karena itu\": atur intensitas dan durasi olahraga sesuai kondisi tubuh."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Gedung-gedung puskesmas pada tingkat kecamatan dan kelurahan di wilayah Jakarta Timur berada dalam kondisi yang tidak baik. Banyak di antara gedung-gedung tersebut bangunannya hampir roboh. Sejumlah 53 puskesmas dari 88 bangunan terhitung rusak. Banyak bangunan puskesmas yang pada bagian kusen dan temboknya mulai retak.\nGagasan utama pada paragraf di atas adalah …",
+"o": [
+"Kerusakan gedung puskesmas",
+"Kerusakan bangunan yang disebabkan oleh rayap",
+"Banyak bangunan rusak di Jakarta Timur",
+"Jumlah bangunan yang rusak",
+"Kusen dan tembok yang mulai rusak"
+],
+"a": 0,
+"e": "Seluruh kalimat menjelaskan kerusakan gedung puskesmas."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Dampak merebaknya penyebaran virus sindrom pernafasan akut parah (Severe Acute Respiratory Sindrome/SARS) dari negeri Jiran, Singapura, mulai mengancam bisnis perhotelan di Batam. Jumlah tamu, baik dari luar negeri maupun dalam negeri merosot hingga tingkat hunian hotel di Batam berkurang hingga sepuluh persen. Demikian kata Public Relation Manager Goodway Hotel Puri Garden, Budi Purnomo, dan pengusaha Novotel Hotel, Anas, ketika dihubungi Kompas di Batam.\nIde pokok paragraf tersebut adalah ....",
+"o": [
+"Dampak penyebaran virus SARS terhadap bisnis perhotelan",
+"Penyebaran virus SARS dari negeri Jiran (Singapura).",
+"Virus SARS mengancam bisnis perhotelan di Singapura.",
+"Dampak virus SARS terhadap penghuni hotel di BATAM",
+"Dampak penyebaran virus SARS dirasakan oleh para pengusaha."
+],
+"a": 0,
+"e": "Semua informasi mengarah pada dampak penyebaran SARS terhadap bisnis perhotelan di Batam."
+},
+{
+"s": "Pilar Negara",
+"q": "Perubahan tujuh kata pada sila pertama Piagam Jakarta menjadi Ketuhanan Yang Maha Esa memiliki tujuan penting. Apa tujuan utama dari perubahan ini?",
+"o": [
+"Menyelaraskan Pancasila dengan nilai-nilai yang tertuang dalam syariat Islam.",
+"Memastikan Pancasila dapat diterima oleh berbagai golongan di Indonesia.",
+"Menguatkan posisi Pancasila dalam UUD 1945 sebagai landasan negara.",
+"Menjadikan Pancasila sebagai dasar negara yang inklusif bagi seluruh rakyat Indonesia.",
+"Menciptakan konsensus yang lebih kuat dengan umat Islam sebagai mayoritas penduduk."
+],
+"a": 3,
+"e": "Penghapusan tujuh kata dilakukan agar Pancasila menjadi dasar yang inklusif dan menjaga persatuan. Opsi B mirip, tetapi D lebih menegaskan kedudukannya bagi seluruh rakyat."
+},
+{
+"s": "Pilar Negara",
+"q": "Pancasila sebagai sumber dari segala sumber hukum memiliki peran utama dalam pembentukan peraturan perundang-undangan di Indonesia. Pernyataan yang paling tepat mengenai kedudukan Pancasila sebagai sumber dari segala sumber hukum adalah …",
+"o": [
+"Pancasila menjadi sumber hukum tertinggi yang menjadi dasar dalam pembentukan seluruh peraturan perundang-undangan di Indonesia dan tercantum dalam Pembukaan UUD 1945.",
+"Pancasila hanya berlaku sebagai panduan moral, namun tidak memiliki kekuatan hukum dalam pembentukan peraturan perundang-undangan.",
+"Pancasila diakui sebagai pedoman moral, tetapi tidak menjadi dasar dalam pembentukan hukum di Indonesia.",
+"Pancasila hanya berlaku sebagai ideologi negara dan tidak berpengaruh langsung pada sistem hukum nasional.",
+"Pancasila tidak lagi digunakan sebagai dasar dalam pembuatan peraturan perundang-undangan setelah reformasi."
+],
+"a": 0,
+"e": "Pancasila adalah sumber segala sumber hukum negara (Pasal 2 UU 12/2011) dan rumusannya ada dalam Pembukaan UUD 1945."
+},
+{
+"s": "Pilar Negara",
+"q": "Peran utama Pembukaan UUD 1945 dalam kaitannya dengan batang tubuh UUD 1945 adalah...",
+"o": [
+"Menjadi dasar dalam penyusunan kebijakan pembangunan nasional",
+"Mengatur pembagian kewenangan antara lembaga negara dalam pasal UUD 1945",
+"Sebagai landasan filosofis dan ideologis bagi seluruh pasal dalam batang tubuh UUD 1945.",
+"Sebagai pedoman undang-undang dalam penegakan hukum yang adil",
+"Sebagai acuan dalam merumuskan undang-undang yang menghormati hak asasi."
+],
+"a": 2,
+"e": "Pokok pikiran Pembukaan dijabarkan dalam pasal-pasal, jadi Pembukaan adalah landasan filosofis dan ideologis batang tubuh."
+},
+{
+"s": "Pilar Negara",
+"q": "Rafli telah menjalani hukuman 2 tahun dari vonis 3 tahun penjara. Saat keluarganya mengajukan grasi, Presiden perlu mempertimbangkan nasihat dari lembaga mana sebelum mengambil keputusan?",
+"o": [
+"Mahkamah Agung sebagai badan yudikatif tertinggi negara untuk memberikan pertimbangan hukum",
+"Mahkamah Konstitusi untuk memastikan keputusan tidak melanggar UUD 1945",
+"Menkopolkam agar keamanan negara tetap terjaga dalam pemberian grasi",
+"DPR sebagai wakil rakyat yang memiliki fungsi pengawasan terhadap keputusan Presiden",
+"MPR sebagai lembaga tertinggi yang mewakili kedaulatan rakyat"
+],
+"a": 0,
+"e": "Pasal 14 ayat (1): Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung."
+},
+{
+"s": "Pilar Negara",
+"q": "Perubahan UUD NRI Tahun 1945 dalam Pasal 24 ayat (1) dimaksudkan untuk mempertegas bahwa tugas kekuasaan kehakiman dalam sistem ketatanegaraan Indonesia, yakni untuk...",
+"o": [
+"Menyelenggarakan peradilan yang cepat dan tidak berbelit-belit bagi para pencari keadilan di masyarakat",
+"Menyelenggaralan peradilan yang berpihak pada masyarakat kelas bawah atau kecil dengan biaya yang murah",
+"Menjadikan lembaga pengadilan yang kuat dan mandiri yang tidak dapat dicampuri oleh kekuatan atau kekuasaan lainnya",
+"Menyelenggarakan peradilan yang merdeka dan bebas dari intervensi pihak mana pun guna menegakkan hukum dan keadilan",
+"Menjadikan lembaga yudikatif yang kuat dalam menyelenggarakan peradilan di Indonesia yang mengutamakan kepentingan masyarakat kecil"
+],
+"a": 3,
+"e": "Pasal 24 ayat (1): kekuasaan kehakiman adalah kekuasaan merdeka untuk menegakkan hukum dan keadilan."
+},
+{
+"s": "Nasionalisme",
+"q": "Sebuah sekolah mengadakan pentas seni budaya yang menampilkan kebudayaan dari berbagai daerah untuk memperkuat rasa cinta tanah air. Nilai Pancasila yang paling tepat tercermin dalam kegiatan tersebut adalah?",
+"o": [
+"Menghormati hak setiap siswa dalam menampilkan kebudayaan.",
+"Menjalin kebersamaan antar siswa melalui kegiatan seni budaya.",
+"Memperkuat rasa persatuan dan kesatuan di antara para siswa.",
+"Melibatkan siswa dalam musyawarah untuk menentukan kegiatan.",
+"Memperlakukan semua siswa secara adil dalam acara tersebut."
+],
+"a": 2,
+"e": "Pentas budaya berbagai daerah untuk cinta tanah air memperkuat persatuan (sila ke-3)."
+},
+{
+"s": "Nasionalisme",
+"q": "Tindakan yang paling tepat dan efektif untuk menumbuhkan rasa cinta kepada tanah air dan bangsa di kalangan masyarakat adalah?",
+"o": [
+"Mengikuti pelatihan keterampilan kerja untuk meningkatkan kemampuan individu.",
+"Mendorong masyarakat untuk aktif berpartisipasi dalam kegiatan sosial di lingkungan mereka.",
+"Mempelajari sejarah bangsa guna memahami perjuangan dan pengorbanan para pahlawan.",
+"Menggunakan teknologi digital untuk mempromosikan merek global yang terkenal.",
+"Mengikuti acara-acara internasional untuk memperluas wawasan dan membangun jaringan global."
+],
+"a": 2,
+"e": "Memahami perjuangan pahlawan paling langsung menumbuhkan cinta tanah air."
+},
+{
+"s": "Nasionalisme",
+"q": "Di era globalisasi, pentingnya mengembangkan rasa kebanggaan terhadap tanah air Indonesia dapat diwujudkan melalui tindakan?",
+"o": [
+"Memanfaatkan teknologi digital untuk mempromosikan produk lokal ke pasar internasional.",
+"Mengikuti tren budaya internasional agar tetap relevan secara global.",
+"Mempelajari bahasa asing untuk memperluas jaringan internasional.",
+"Mengadakan acara budaya Indonesia yang melibatkan berbagai komunitas internasional.",
+"Mengadopsi kebiasaan hidup dari negara lain untuk meningkatkan kualitas hidup."
+],
+"a": 0,
+"e": "Mempromosikan produk lokal ke pasar dunia memakai peluang globalisasi untuk kebanggaan nasional. Opsi D juga masuk akal, tetapi A lebih nyata mengangkat karya Indonesia."
+},
+{
+"s": "Nasionalisme",
+"q": "Dalam menghadapi pengaruh ideologi asing, apa langkah terbaik yang harus dilakukan oleh Indonesia untuk menjaga identitas bangsa?",
+"o": [
+"Menutup diri dari interaksi internasional untuk menjaga keutuhan budaya.",
+"Menolak segala bentuk modernisasi yang bertentangan dengan ideologi bangsa.",
+"Berpegang teguh pada Pancasila sebagai landasan hidup berbangsa dan bernegara.",
+"Melarang ideologi asing masuk ke Indonesia secara tegas.",
+"Mengikuti ideologi yang dominan dianut oleh negara-negara maju."
+],
+"a": 2,
+"e": "Berpegang pada Pancasila menjaga identitas tanpa harus menutup diri."
+},
+{
+"s": "Nasionalisme",
+"q": "Meskipun berada di luar negeri, kita harus dapat mempertahankan kepribadian sesuai dengan nilai-nilai Pancasila dengan cara, kecuali...",
+"o": [
+"Menghargai perbedaan budaya dan menjalin kerja sama dengan warga asing.",
+"Memperkenalkan budaya Indonesia dalam berbagai kesempatan internasional.",
+"Menjunjung tinggi sikap gotong royong dan saling tolong menolong.",
+"Beradaptasi secara maksimal dengan meninggalkan sementara nilai-nilai kebangsaan agar mudah diterima.",
+"Menghormati hukum dan norma yang berlaku di negara tempat tinggal."
+],
+"a": 3,
+"e": "Yang dikecualikan: meninggalkan nilai kebangsaan demi diterima."
+},
+{
+"s": "Bela Negara",
+"q": "Pada UUD 1945, Pasal 27 ayat (3) mengamanatkan bahwa “Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.” Berikut merupakan pengertian upaya pembelaan negara yang paling tepat adalah …",
+"o": [
+"Pengetahuan warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara.",
+"Pemahaman warga negara yang dijiwai kecintaan NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara.",
+"Sikap dan hasrat warga negara yang dijiwai kecintaan NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara.",
+"Sikap dan perilaku warga negara yang dijiwai kecintaan NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara.",
+"Sikap warga negara yang dijiwai kecintaan NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara."
+],
+"a": 3,
+"e": "UU 3/2002: upaya bela negara adalah sikap dan perilaku warga negara yang dijiwai kecintaan kepada NKRI."
+},
+{
+"s": "Bela Negara",
+"q": "Pak Akta selalu menjalanakan kewajibannya sebagai warga negara yang baik yang selalu taat akan aturan hukum dan perundang-undangan yang berlaku, tak terkecuali dengan membayar pajak motor, mobil, dan rumah tepat waktu. Meskipun terbilang banyak akan tetapi pak Akta sangat bertanggung jawab sebagai warga negara. Tindakan yang dilakukan pak Akta termasuk dalam ……",
+"o": [
+"Kewajiban sebagai warga negara sebagai bentuk cinta tanah air yang dilakukan dengan penuh semangat",
+"Kewajiban sebagai warga negara sebagai bentuk rela berkorban terhadap negara dengan rasa solidaritas tanpa batas",
+"Kewajiban sebagai warga negara sebagai bentuk nasioanlisme yang dilakukan dengan rasa keterpaksaan sebagai perintah dari negara",
+"Kewajiban sebagai warga negara sebagai bentuk bela negera yang dilakukan setiap warga negara",
+"Kewajiban sebagai warga negera sebagai bentuk kewajiban meskipun berat untuk melaksakan"
+],
+"a": 3,
+"e": "Taat hukum dan membayar pajak adalah bentuk bela negara nonfisik."
+},
+{
+"s": "Bela Negara",
+"q": "Pada pasal 30 ayat 1 yang berbunyi “Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara” pertahanan negara berfungsi untuk mewujudkan dan mempertahankan seluruh wilayah Negara Kesatuan Republik Indonesia sebagai satu kesatuan pertahanan. Di lingkungan masyarakat kegiatan apa yang sesuai dengan pasal diatas tersebut...",
+"o": [
+"Orang tua mendidik anaknya di rumah agar mendapat nilai ujian yang bagus",
+"Waga Desa Sumberjo pada hari minggu mengadakan acara gotong royong bersama",
+"Warga RT 1 mencari dana untuk membangun masjid yang ada di desanya",
+"Warga Desa Winong setiap malam melaksanakan ronda malam demi menjaga keamanan lingkungan dan dari tindak kejahatan",
+"Pak RT sedang melakukan rapat untuk mempersiapkan lomba 17 agustusan"
+],
+"a": 3,
+"e": "Ronda malam adalah usaha langsung menjaga keamanan lingkungan."
+},
+{
+"s": "Bela Negara",
+"q": "Maraknya aksi terorisme dan radikalisme mendapat perhatian tersendiri dari TNI-AD. Berbagai upaya mulai dilakukan guna menangkal sekaligus mengantisipasi terjadinya aksi terorisme di Indonesia. Seperti yang dilakukan oleh Danrem 083/BDJ, Kolonel Suryadi Bagus Tayo dengan mengajak seluruh elemen perguruan tinggi di wilayahnya untuk menyosialisasikan bahaya terorisme dan radikalisme. Cuplikan berita di atas menunjukkan salah satu strategi yang digunakan untuk mencapai pertahanan nonmiliter, yaitu...",
+"o": [
+"Mengikuti pendidikan kemiliteran",
+"Mengutamakan kekuatan sumber daya alam",
+"Meningkatkan sistem keamanan lingkungan",
+"Mengembangkan alat utama sistem persenjataan",
+"Membuat kebijakan bekerja sama dengan kalangan akademisi"
+],
+"a": 4,
+"e": "Melibatkan perguruan tinggi berarti bekerja sama dengan kalangan akademisi."
+},
+{
+"s": "Bela Negara",
+"q": "Apabila di salah satu wilayah ujung timur Indonesia mendapat serangan militer dari salah satu negara, maka yang menjadi kewajiban kita sebagai warga Indonesia adalah…",
+"o": [
+"Turut prihatin terhadap wilayah yang diserang",
+"Ancaman itu terjadi di wilayah timur dan tidak punya kewajiban untuk membantu",
+"Warga negara Indonesia bagian timur harus saling bahu membantu terhadap ancaman tersebut",
+"Warga negara Indonesia bagian timur dan wilayah terdekat harus saling bahu membantu terhadap ancaman tersebut",
+"Sebagai warna negara turut bertanggungjawab karena ancaman satu wilayah merupakan ancaman"
+],
+"a": 4,
+"e": "Ancaman terhadap satu wilayah adalah ancaman bagi seluruh bangsa."
+},
+{
+"s": "Integritas",
+"q": "Seorang karyawan yang bekerja di sebuah perusahaan selalu menyelesaikan pekerjaannya tepat waktu dan dengan kualitas yang sangat baik. Namun, suatu saat dia mengalami masalah pribadi yang membuatnya tidak bisa fokus pada pekerjaannya. Apa yang seharusnya dilakukan karyawan tersebut untuk mempertahankan komitmen dan integritasnya di tempat kerja?",
+"o": [
+"Menyelesaikan pekerjaannya setelah masalah pribadinya selesai, tanpa memberi tahu rekan kerjanya tentang masalah tersebut.",
+"Meminta cuti atau izin untuk menyelesaikan masalah pribadinya agar bisa fokus pada pekerjaannya di kemudian hari.",
+"Menunda pekerjaannya dan membiarkan rekan kerjanya menyelesaikan tugasnya sampai dia bisa kembali fokus pada pekerjaannya.",
+"Menyelesaikan pekerjaannya dengan kualitas yang kurang baik karena dia tidak bisa fokus pada pekerjaannya.",
+"Menyelesaikan pekerjaannya dengan bantuan rekan kerjanya agar bisa memenuhi standar kualitas"
+],
+"a": 1,
+"e": "Meminta izin secara terbuka menunjukkan kejujuran dan tanggung jawab terhadap mutu kerja."
+},
+{
+"s": "Integritas",
+"q": "Kejujuran adalah pondasi nilai kebenaran dan integritas. Manakah tindakan berikut yang paling tidak mencerminkan kejujuran atau integritas?",
+"o": [
+"Mengambil keputusan tanpa memastikan kebenaran informasi yang diterima.",
+"Menghindari tanggung jawab dan membiarkan orang lain menanggung akibat kesalahan.",
+"Tidak mempersiapkan diri untuk ujian dengan alasan hasilnya tidak penting.",
+"Melaporkan biaya lebih rendah dari yang seharusnya untuk keuntungan pribadi.",
+"Mengabaikan pencatatan informasi penting yang diperlukan untuk tugas di masa depan."
+],
+"a": 3,
+"e": "Memalsukan biaya demi keuntungan pribadi adalah ketidakjujuran yang disengaja."
+},
+{
+"s": "Integritas",
+"q": "Seorang PNS menemukan penyelewengan dana dalam laporan keuangan di instansinya. Meski tahu risikonya ia tetap melaporkan hal ini kepada pihak berwenang. Tindakan PNS tersebut mencerminkan integritas yang tinggi yaitu...",
+"o": [
+"Mempertahankan profesionalisme meskipun situasinya sulit dan berisiko tinggi.",
+"Menjaga keharmonisan dengan atasan untuk menyelesaikan masalah secara internal.",
+"Menegakkan keadilan dengan memastikan bahwa pelanggaran mendapatkan sanksi yang setimpal.",
+"Berani bertindak sesuai prinsip moral meski ada konsekuensi berat.",
+"Mempertimbangkan kesejahteraan semua pihak tanpa merusak reputasi instansi."
+],
+"a": 3,
+"e": "Tetap melapor walau berisiko adalah keberanian moral."
+},
+{
+"s": "Integritas",
+"q": "Setelah tidak lagi menjabat sebagai menteri agama, Saifuddin Zuhri memilih berdagang beras di Pasar Glodok agar keluarganya hidup dari hasil jerih payah sendiri dan bukan dari uang pensiun negara. Tindakan tersebut mencerminkan integritas Saifuddin Zuhri dalam hal ...",
+"o": [
+"Menunjukkan sikap mandiri dengan tidak bergantung pada dana negara meskipun berhak menerimanya.",
+"Memilih berdagang karena usaha penjualan beras dianggap lebih prospektif dan mandiri.",
+"Tidak ingin membebani negara dengan menggunakan uang pensiun yang dapat digunakan untuk hal lain.",
+"Tidak merasa malu melakukan pekerjaan sederhana demi memenuhi kebutuhan keluarganya.",
+"Menunjukkan pentingnya bekerja keras meskipun sudah memiliki hak atas uang pensiun dari negara."
+],
+"a": 0,
+"e": "Ia memilih hidup dari usaha sendiri walau berhak atas pensiun: mandiri."
+},
+{
+"s": "Integritas",
+"q": "Ibu Riska adalah seorang kepala pengelolaan keuangan di sebuah perusahaan negara yang menjadi bagian dari BUMN. Ia bertanggung jawab untuk mengelola keuangan perusahaan. Suatu ketika pihak perusahaan memintanya untuk mengelola anggaran senilai dua miliar rupiah untuk sebuah proyek yang akan dilaksanakan di bulan Juni. Sebagai pegawai yang telah memperoleh penghargaan dari perusahaan dalam hal pegawai berintegritas tinggi, maka ia menjalankan proyek tersebut. Disisi lain Ibu Riska dikenal memiliki sikap empati yang tinggi serta suka memberi bantuan kepada bawahan. Seringkali ia mengeluarkan uang pribadi untuk sekedar mengajak bawahanya makan di restoran mewah. Setelah proyek selesai, ternyata dana dari 2 miliar tersebut tersisa anggaran senilai delapan ratus ribu rupiah. Sisa dana seperti itu biasa tidak dipermasalahkan lagi oleh auditor internal perusahaan. Bahkan pihak perusahaan kadang memberikan sisa uang seperti itu kepada tim Bu Riska. Tindakan Ibu Riska sebagai seorang dermawan yang berintegritas terhadap sisa uang proyek yang sedikit itu dibanding anggaran proyek adalah...",
+"o": [
+"Memberikan dana sisa dana proyek kepada tim untuk di gunakan makan bersama kemudian melaporkanya ke pihak direksi",
+"Membuat Syukuran sederhana bersama tim karena proyek berjalan lancar dan membuat laporan ke pihak direksi",
+"Mengembalikan dana proyek kepada pihak perusahaan",
+"Mengalokasikan anggaran tersebut kepada hal lain yang menunjang kepentingan pekerjaan dalam perusahaan",
+"Memberikan sumbangan kepada panti asuhan dan fakir miskin sebagai bentuk rasa Syukur atas proyek"
+],
+"a": 2,
+"e": "Sisa anggaran bukan hak pribadi atau tim, sehingga dikembalikan meski biasanya dibiarkan."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi TWK sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

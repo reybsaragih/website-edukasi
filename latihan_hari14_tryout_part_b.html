@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 14 — TWK: Try Out Part B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px;white-space:pre-line}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 14 — TWK: Try Out Part B</h1>
+  <p class="sub">25 soal campuran TWK, 5 per unsur. Kunci dan pembahasan disusun sendiri, bukan kunci resmi.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/25</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Bahasa Indonesia",
+"q": "Selama beberapa tahun terakhir, industri pariwisata di Bali terus menunjukkan peningkatan yang signifikan. Meningkatnya jumlah wisatawan, baik domestik maupun mancanegara, membawa dampak positif terhadap perekonomian lokal. Banyak usaha kecil seperti penginapan, restoran, dan toko suvenir mengalami peningkatan pendapatan yang signifikan. Namun, di balik perkembangan ini, ada pula tantangan yang harus dihadapi, seperti peningkatan volume sampah dan kemacetan lalu lintas. Selain itu, budaya lokal juga terancam oleh masuknya pengaruh asing yang semakin kuat. Oleh karena itu, meskipun pariwisata memberikan dampak ekonomi yang besar, penting untuk menjaga keseimbangan antara perkembangan pariwisata dan pelestarian budaya serta lingkungan.\nIde pokok paragraf tersebut adalah ...",
+"o": [
+"Peningkatan industri pariwisata di Bali membawa dampak positif dan negatif.",
+"Banyak usaha kecil di Bali mengalami peningkatan pendapatan.",
+"Industri pariwisata di Bali terus menunjukkan peningkatan yang signifikan.",
+"Peningkatan volume sampah dan kemacetan lalu lintas menjadi tantangan di Bali.",
+"Penting untuk menjaga keseimbangan antara perkembangan pariwisata dan pelestarian budaya."
+],
+"a": 4,
+"e": "Kalimat terakhir menyimpulkan perlunya keseimbangan antara pariwisata serta pelestarian budaya dan lingkungan."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Sebagian besar orang sering mengeluh karena terlalu sibuk. (2) Mereka umumnya ingin memiliki lebih banyak waktu luang. (3) Namun, penelitian terbaru menemukan bahwa terlalu banyak waktu luang ternyata tidak lebih baik daripada terlalu sibuk. (4) Menurut penelitian yang diterbitkan oleh American Psychological Association, bertambahnya waktu luang memang dapat meningkatkan rasa bahagia. (5) Akan tetapi, perasaan itu hanya bertahan sampai titik tertentu. (6) Jika waktu luang yang dimiliki terlalu banyak, akan ada dampak buruk yang timbul.\nGagasan utama bacaan tersebut adalah …",
+"o": [
+"Perbandingan antara orang yang memiliki waktu luang dengan orang yang sibuk.",
+"Kelebihan dan kekurangan dari adanya waktu luang yang terlalu banyak",
+"Memiliki terlalu banyak waktu luang tidak lebih baik daripada terlalu sibuk",
+"Dampak buruk yang dialami oleh orang-orang yang memiliki waktu luang",
+"Penelitian American Psychological Association tentang kesibukan dan waktu luang"
+],
+"a": 2,
+"e": "Temuan utama: terlalu banyak waktu luang tidak lebih baik daripada terlalu sibuk. Kalimat lain mendukungnya."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Amerika Serikat mengenakan embargo senjata pada Indonesia karena banyak warganya menjadi korban pemboman di Indonesia. Akibatnya Indonesia tidak bisa membeli persenjataan dari Amerika serikat. Selain itu, Indonesia juga tidak bisa membeli suku cadang untuk perawatan peralatan dari Amerika Serikat. Sebagai contoh, dari belasan pesawat Hercules yang dimiliki Indonesia hanya kurang dari lima pesawat saja yang bisa digunakan.\nIde pokok dari bacaan di atas adalah …",
+"o": [
+"Indonesia dikenakan embargo senjata oleh Amerika Serikat.",
+"Ketidakadilan Amerika Serikat kepada Indonesia di bidang militer.",
+"Amerika Serikat yang tidak ingin menjual suku cadang persenjataan kepada Indonesia.",
+"Lima dari belasan pesawat Hercules milik Indonesia dapat diperbaiki.",
+"Sulitnya mendapatkan suku cadang senjata di Indonesia."
+],
+"a": 0,
+"e": "Kalimat pertama adalah inti (embargo senjata). Kalimat berikutnya menjelaskan akibatnya."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "Masyarakat setempat mulai merasakan perubahan suhu yang drastis dan tidak biasa dalam beberapa tahun terakhir. Tanaman yang biasanya tumbuh subur di musim tertentu sekarang mengalami gagal panen karena cuaca yang tidak menentu. Hewan-hewan yang biasanya ditemukan di daerah ini mulai bermigrasi ke tempat yang lebih cocok untuk kelangsungan hidup mereka. Semua tanda-tanda ini menunjukkan bahwa perubahan iklim semakin nyata dan berdampak langsung pada kehidupan sehari-hari.\nKalimat utama paragraf tersebut adalah …",
+"o": [
+"Tanaman mengalami gagal panen karena cuaca tidak menentu.",
+"Hewan-hewan bermigrasi ke tempat yang lebih cocok.",
+"Perubahan suhu yang drastis dirasakan oleh masyarakat setempat.",
+"Perubahan iklim semakin nyata dan berdampak langsung pada kehidupan sehari-hari.",
+"Perubahan iklim mempengaruhi tanaman dan hewan di daerah ini."
+],
+"a": 3,
+"e": "Kalimat terakhir menyimpulkan semua tanda: perubahan iklim semakin nyata dan berdampak."
+},
+{
+"s": "Bahasa Indonesia",
+"q": "(1) Selain demam, batuk, dan sesak napas, beberapa pasien yang terinfeksi Covid-19 di rumah sakit di New York tampak sangat bingung sampai-sampai tidak tahu tempat mereka berada atau tahun mereka hidup saat ini. (2) Kadang-kadang, gejala ini berhubungan dengan kadar oksigen yang rendah dalam darah mereka; ada pula pasien tertentu yang terlihat sangat kebingungan dan khawatir dengan nasib paru-paru mereka. (3) Melihat gejala yang dialami sejumlah pasien ini, Jennifer Frontera, seorang ahli saraf di Rumah Sakit NYU Langone Brooklyn mengatakan bahwa temuan itu meningkatkan kekhawatiran tentang dampak virus Corona pada otak dan sistem saraf. (4) Saat ini, sebagian besar orang mengetahui bahwa penyakit yang telah menginfeksi lebih dari 2,2 juta orang di seluruh dunia ini umumnya menyerang sistem pernapasan. (5) Tetapi, tanda-tanda yang lebih tidak umum muncul dalam laporan terbaru.\nGagasan utama pada paragraf di atas adalah …",
+"o": [
+"Jumlah kematian akibat virus Corona",
+"Penelitian atas maraknya kerusakan sistem saraf",
+"Perlunya bantuan medis bagi pasien virus Corona",
+"Hipotesis dampak virus Corona terhadap otak dan sistem saraf",
+"Kerusakan sistem pernapasan pada pasien virus Corona"
+],
+"a": 3,
+"e": "Paragraf membahas dugaan dampak Covid-19 pada otak dan sistem saraf, yang belum dipastikan."
+},
+{
+"s": "Pilar Negara",
+"q": "Untuk mengubah pasal-pasal Undang-Undang Dasar, sidang Majelis Permusyawaratan Rakyat dihadiri oleh sekurang-kurangnya…",
+"o": [
+"1/3 dari jumlah anggota MPR",
+"1/2 dari jumlah anggota MPR",
+"2/3 dari jumlah anggota MPR",
+"3/4 dari jumlah anggota MPR",
+"50 persen + 1 dari jumlah anggota MPR"
+],
+"a": 2,
+"e": "Pasal 37 ayat (3): sidang dihadiri sekurang-kurangnya 2/3 anggota MPR. Putusan disetujui 50% + 1 dari seluruh anggota."
+},
+{
+"s": "Pilar Negara",
+"q": "Pokok pikiran ketiga, yang terkandung dalam Pembukaan Undang- Undang Dasar 1945 ialah ...",
+"o": [
+"\"Negara berdasarkan Ketuhanan Yang Maha Esa, menurut dasar kemanusiaan yang adil dan beradab”.",
+"Ialah \"negara yang berkedaulatan rakyat berdasar atas kerakyatan dan permusyawaratan perwakilan.",
+"\"Negara hendak mewujudkan keadilan sosial bagi seluruh rakyat Indonesia\".",
+"“Negara Indonesia berbentuk Republik dan berkedaulatan rakyat”.",
+"\"Negara ... begitu bunyinya ... melindungi segenap bangsa Indonesia dan seluruh tumpah darah"
+],
+"a": 1,
+"e": "Pokok pikiran ketiga adalah kedaulatan rakyat berdasar kerakyatan dan permusyawaratan perwakilan."
+},
+{
+"s": "Pilar Negara",
+"q": "Lembaga negara yang memiliki wewenang untuk menguji peraturan perundang-undangan di bawah undang-undang adalah...",
+"o": [
+"Majelis Permusyawaratan Rakyat",
+"Dewan Perwakilan Daerah",
+"Komisi Yudisial",
+"Mahkamah Agung",
+"Mahkamah Konstitusi"
+],
+"a": 3,
+"e": "Pasal 24A ayat (1): MA menguji peraturan di bawah UU terhadap UU. MK menguji UU terhadap UUD."
+},
+{
+"s": "Pilar Negara",
+"q": "Di bawah ini merupakan kewenangan Mahkamah Konstitusi (MK), kecuali...",
+"o": [
+"Menguji undang-undang terhadap UUD 1945",
+"Memutus sengketa kewenangan lembaga negara",
+"Memutus pembubaran partai politik",
+"Memutus sengketa pidana dan perdata",
+"Memutus perselisihan hasil pemilu"
+],
+"a": 3,
+"e": "Sengketa pidana dan perdata diadili badan peradilan di bawah MA, bukan MK."
+},
+{
+"s": "Pilar Negara",
+"q": "Prinsip utama yang membedakan Demokrasi Pancasila dari bentuk demokrasi lainnya adalah...",
+"o": [
+"Pengambilan keputusan hanya berdasarkan suara mayoritas.",
+"Pemilu dilakukan setiap 5 tahun berdasarkan popularitas.",
+"Setiap warga negara bebas menyuarakan pendapat tanpa batas.",
+"Seluruh kebijakan publik harus sesuai dengan nilai-nilai Pancasila.",
+"Sistem perwakilan hanya memperhatikan aspek ekonomi."
+],
+"a": 3,
+"e": "Ciri khas Demokrasi Pancasila adalah dijiwai dan dibatasi oleh nilai-nilai Pancasila."
+},
+{
+"s": "Nasionalisme",
+"q": "Di lingkungan kerja yang beragam, langkah terbaik yang dapat diambil manajemen untuk memperkuat persatuan berdasarkan prinsip Bhinneka Tunggal Ika adalah?",
+"o": [
+"Menetapkan satu cara perayaan tunggal yang mencerminkan identitas perusahaan.",
+"Mengadakan perayaan terpisah untuk menghormati setiap tradisi karyawan.",
+"Mengajak semua karyawan berdiskusi untuk merumuskan perayaan yang menghargai keberagaman.",
+"Mengutamakan cara perayaan yang paling praktis dan efisien bagi seluruh karyawan.",
+"Menyediakan opsi perayaan virtual untuk memfasilitasi semua karyawan yang beragam."
+],
+"a": 2,
+"e": "Diskusi bersama menghasilkan perayaan yang menghargai keberagaman."
+},
+{
+"s": "Nasionalisme",
+"q": "Pancasila berperan dalam membentuk visi masa depan Indonesia yang mencerminkan rasa cinta tanah air dengan berfokus pada...",
+"o": [
+"Mengutamakan kepentingan kelompok dalam persaingan global.",
+"Mendorong penerapan teknologi asing untuk memajukan ekonomi nasional.",
+"Mengutamakan persatuan bangsa dan kedaulatan nasional dalam menghadapi tantangan global.",
+"Memprioritaskan pembangunan wilayah perkotaan demi pertumbuhan ekonomi cepat.",
+"Mengedepankan kerja sama ekonomi dengan negara maju untuk meningkatkan kesejahteraan."
+],
+"a": 2,
+"e": "Visi cinta tanah air bertumpu pada persatuan dan kedaulatan nasional."
+},
+{
+"s": "Nasionalisme",
+"q": "Pancasila berperan penting dalam menjaga persatuan Indonesia yang beragam suku, ras, dan budaya. Mengapa Pancasila dianggap sebagai sarana pemersatu bangsa?",
+"o": [
+"Mampu beradaptasi dengan masa kemerdekaan dan era pembangunan.",
+"Digali oleh Bung Karno dari sejarah perkembangan masyarakat.",
+"Disepakati setelah perdebatan dalam sidang PPKI tahun 1945.",
+"Sebagai kesepakatan luhur yang menaungi kebhinekaan bangsa.",
+"Ditetapkan oleh para pendiri bangsa yang mewakili rakyat Indonesia."
+],
+"a": 3,
+"e": "Pancasila menjadi pemersatu karena merupakan kesepakatan luhur yang menaungi kebhinekaan."
+},
+{
+"s": "Nasionalisme",
+"q": "Pancasila sebagai perjanjian luhur bangsa Indonesia berfungsi sebagai dasar yang mengikat seluruh rakyat untuk menjaga persatuan bangsa dengan cara...",
+"o": [
+"Mengutamakan pembangunan ekonomi daerah agar setiap wilayah dapat berkembang secara merata",
+"Mempromosikan seni lokal di tingkat internasional sebagai bentuk apresiasi budaya",
+"Meningkatkan kerja sama antar daerah dalam bidang ekonomi untuk mendorong pemerataan pembangunan",
+"Mengadakan kompetisi antar daerah untuk meningkatkan daya saing dan kemajuan wilayah",
+"Menjunjung nilai-nilai kebersamaan dan gotong royong dalam memecahkan persoalan bangsa"
+],
+"a": 4,
+"e": "Perjanjian luhur diwujudkan lewat kebersamaan dan gotong royong memecahkan persoalan bangsa."
+},
+{
+"s": "Nasionalisme",
+"q": "Salah satu langkah paling tepat dalam menerapkan Pancasila untuk menjaga nilai persatuan di tengah masyarakat yang beragam adalah?",
+"o": [
+"Mengadakan kegiatan politik untuk mempererat hubungan antar warga.",
+"Membentuk kelompok diskusi untuk menilai kebenaran suatu pandangan di masyarakat.",
+"Mengadakan pelatihan kewarganegaraan agar warga lebih memahami hak dan kewajiban mereka.",
+"Mengadakan lomba antar kelompok masyarakat untuk meningkatkan semangat kompetisi.",
+"Menghargai perbedaan pendapat dan bekerja sama untuk mencapai kepentingan bersama."
+],
+"a": 4,
+"e": "Menghargai perbedaan dan bekerja sama demi kepentingan bersama menjaga persatuan."
+},
+{
+"s": "Bela Negara",
+"q": "Untuk menjaga persatuan dalam memelihara ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial, tindakan yang paling tepat adalah?",
+"o": [
+"Berpartisipasi dalam kampanye global yang bertujuan menghentikan konflik dan menjaga perdamaian.",
+"Mengikuti perkembangan teknologi global untuk meningkatkan stabilitas dunia.",
+"Mendorong pemerintah untuk meningkatkan kerjasama militer dengan negara lain.",
+"Mendukung upaya internasional dalam memerangi kejahatan siber.",
+"Mendukung kebijakan luar negeri yang hanya berfokus pada kepentingan ekonomi."
+],
+"a": 0,
+"e": "Kampanye perdamaian global sejalan dengan tujuan negara ikut melaksanakan ketertiban dunia."
+},
+{
+"s": "Bela Negara",
+"q": "Radikalisme dapat mengancam keberlangsungan nilai-nilai Pancasila. Langkah apa yang paling efektif dilakukan dalam dunia pendidikan untuk mencegah radikalisme?",
+"o": [
+"Menambah jam pelajaran pendidikan Pancasila di sekolah-sekolah agar siswa lebih memahami isinya.",
+"Menjadikan pendidikan Pancasila tanggung jawab sepenuhnya bagi guru dan siswa.",
+"Membangun karakter siswa dan memperkuat wawasan kebangsaan melalui pendidikan Pancasila.",
+"Mengubah gaya pengajaran pendidikan Pancasila agar lebih menarik bagi siswa.",
+"Menjadikan pendidikan Pancasila sebagai sumber utama semua mata pelajaran di sekolah."
+],
+"a": 2,
+"e": "Penguatan karakter dan wawasan kebangsaan menangkal radikalisme dari akarnya, bukan sekadar menambah jam pelajaran."
+},
+{
+"s": "Bela Negara",
+"q": "Salah satu bentuk ancaman terhadap ideologi Pancasila adalah munculnya paham atau gerakan yang bertentangan dengan nilai-nilai Pancasila. Apa contoh ancaman ideologi yang paling relevan?",
+"o": [
+"Terjadinya konflik horizontal antar kelompok masyarakat akibat perbedaan suku.",
+"Meningkatnya ketergantungan pada produk impor yang mengancam produk lokal.",
+"Adanya gerakan separatis yang menggunakan kekuatan militer untuk memisahkan diri dari NKRI.",
+"Berkurangnya pengamalan nilai-nilai keagamaan dalam kehidupan sosial masyarakat.",
+"Berkembangnya kelompok dengan pandangan tertutup yang mendorong perpecahan dalam masyarakat."
+],
+"a": 4,
+"e": "Kelompok berpandangan tertutup yang mendorong perpecahan paling langsung mengancam ideologi."
+},
+{
+"s": "Bela Negara",
+"q": "Dalam lingkungan kerja, menjaga kepentingan bersama di atas kepentingan pribadi merupakan bagian dari upaya menjaga persatuan dan kesatuan. Implementasi dari nilai ini yang paling tepat adalah?",
+"o": [
+"Seorang manajer mengajak seluruh karyawan dari berbagai divisi untuk bekerja sama mencapai target perusahaan.",
+"Seorang karyawan memutuskan bekerja lembur untuk menyelesaikan tugas pribadinya, meskipun tugas tim terabaikan.",
+"Seorang supervisor hanya mendukung ide-ide yang berasal dari divisinya sendiri demi kepentingan kariernya.",
+"Seorang karyawan menggunakan fasilitas perusahaan untuk keuntungan pribadinya, tanpa memperhatikan kepentingan tim.",
+"Seorang pemimpin proyek menolak bantuan dari divisi lain karena merasa proyek tersebut bisa diselesaikan sendiri."
+],
+"a": 0,
+"e": "Kerja sama lintas divisi untuk target bersama mendahulukan kepentingan bersama."
+},
+{
+"s": "Bela Negara",
+"q": "Di era globalisasi, generasi muda menghadapi tantangan yang bisa melemahkan persatuan dan kesatuan bangsa. Langkah paling tepat yang dapat diambil untuk menjaga semangat persatuan dalam menghadapi tantangan ini adalah?",
+"o": [
+"Mengembangkan karier di luar negeri untuk menambah pengalaman.",
+"Membangun kerjasama global yang tetap menghormati identitas kebangsaan.",
+"Menggunakan media sosial untuk berbagi informasi positif yang memotivasi.",
+"Mengadakan kegiatan olahraga internasional antar negara ASEAN untuk mempererat hubungan.",
+"Mempelajari budaya asing untuk memperluas pengetahuan."
+],
+"a": 1,
+"e": "Kerja sama global yang tetap menghormati identitas menjawab tantangan globalisasi tanpa kehilangan jati diri."
+},
+{
+"s": "Integritas",
+"q": "Seorang CEO di sebuah perusahaan menemukan bahwa salah satu direktur di perusahaannya telah menyalahgunakan dana perusahaan untuk kepentingan pribadinya. CEO tersebut memiliki pilihan untuk tidak memberitahu pengawas keuangan untuk menghindari masalah besar. Tindakan apa yang seharusnya dilakukan oleh CEO untuk mempertahankan integritas dan kejujuran perusahaan tersebut?",
+"o": [
+"Menyembunyikan penyalahgunaan dana untuk menghindari konsekuensi yang lebih besar.",
+"Membuat kesepakatan dengan direktur tersebut agar tidak melakukan lagi.",
+"Memberitahu pengawas keuangan dan memberikan sanksi tegas kepada direktur tersebut untuk mempertahankan integritas dan kejujuran perusahaan.",
+"Mengurangi gaji direktur tersebut sebagai sanksi atas penyalahgunaan dana.",
+"Menjual bagian perusahaan untuk menghindari konsekuensi yang lebih besar."
+],
+"a": 2,
+"e": "Penyalahgunaan dana harus dilaporkan dan diberi sanksi tegas."
+},
+{
+"s": "Integritas",
+"q": "Seorang karyawan baru di perusahaan ABC diberikan tanggung jawab yang besar dalam proyek penting. Namun, setelah beberapa waktu, karyawan tersebut mengalami kesulitan dan tidak dapat menyelesaikan tugasnya. Apa yang seharusnya dilakukan oleh karyawan tersebut?",
+"o": [
+"Memberitahu atasan tentang kesulitan yang dialami",
+"Menyelesaikan tugas secara asal-asalan",
+"Mengabaikan tugas tersebut",
+"Menyelesaikan tugas dengan bantuan pihak ketiga tanpa memberitahu atasan",
+"Meninggalkan pekerjaan tersebut dan mencari pekerjaan baru"
+],
+"a": 0,
+"e": "Jujur melaporkan kesulitan sejak awal agar proyek bisa diselamatkan."
+},
+{
+"s": "Integritas",
+"q": "17 Agustus 1945 menjadi hari bersejarah bagi bangsa Indonesia. Bangsa Indonesia menyatakan kemerdekaan sehingga lepas dari belenggu penjajahan bangsa asing. Ir. Soekarno membacakan proklamasi kemerdekaan Indonesia meski di lokasi banyak tentara Jepang yang bersenjata lengkap. Sikap integritas yang ditunjukkan Soekarno adalah ...",
+"o": [
+"Menunjukkan komitmen yang kuat terhadap visi kemerdekaan dan memperjuangkannya tanpa kenal lelah meskipun dihadapkan pada ancaman.",
+"Menegakkan kedisiplinan dan ketertiban dalam situasi genting demi mencapai tujuan kemerdekaan bangsa.",
+"Mengambil tanggung jawab penuh sebagai pemimpin dalam situasi kritis untuk mewujudkan kemerdekaan Indonesia.",
+"Mengedepankan keberanian dengan tetap membacakan proklamasi di tengah ancaman tentara bersenjata.",
+"Menunjukkan kepedulian yang mendalam terhadap nasib bangsa dengan mengorbankan dirinya demi kemerdekaan."
+],
+"a": 3,
+"e": "Yang ditonjolkan teks adalah keberanian membacakan proklamasi di tengah ancaman bersenjata."
+},
+{
+"s": "Integritas",
+"q": "Bung Hatta dikenal sebagai tokoh yang sederhana dan teguh menjaga integritasnya. Meskipun pernah menjabat sebagai Wakil Presiden, ia menolak memanfaatkan jabatan untuk keuntungan pribadi. Apa sikap yang paling mencerminkan integritas Bung Hatta?",
+"o": [
+"Menjaga hubungan baik dengan semua pihak meskipun harus berkompromi dalam beberapa keputusan penting.",
+"Tetap menggunakan fasilitas negara meskipun sudah tidak menjabat, karena merasa berhak.",
+"Menolak menerima hadiah atau fasilitas yang tidak sesuai dengan prinsipnya, meskipun ditawarkan oleh teman dekat.",
+"Memprioritaskan pencapaian pribadi tanpa memperhatikan dampaknya terhadap negara.",
+"Menjalankan tugasnya sebagai pemimpin dengan memanfaatkan setiap peluang untuk keuntungan pribadi dan politik."
+],
+"a": 2,
+"e": "Menolak hadiah atau fasilitas yang tidak pantas adalah wujud integritas Bung Hatta."
+},
+{
+"s": "Integritas",
+"q": "Jenderal Soedirman dikenal karena keteguhan integritasnya, bahkan ketika sakit parah, ia tetap memimpin perlawanan gerilya melawan penjajah. Sikap manakah yang paling mencerminkan integritas Jenderal Soedirman?",
+"o": [
+"Mengatur strategi dari belakang garis depan untuk memastikan keselamatan diri demi menjaga kesinambungan kepemimpinan.",
+"Memprioritaskan kesehatan pribadi demi tetap bisa melanjutkan perjuangan di masa depan jika diperlukan.",
+"Tetap memimpin perlawanan di medan perang meskipun dalam kondisi sakit parah, karena tanggung jawabnya kepada rakyat lebih penting dari kepentingan pribadi.",
+"Menyerahkan kepemimpinan kepada orang yang lebih sehat untuk mengurangi risiko kegagalan operasi militer.",
+"Mengandalkan posisi sebagai jenderal untuk memastikan perlindungan khusus dalam menjalankan tugasnya di masa perang."
+],
+"a": 2,
+"e": "Tetap memimpin gerilya saat sakit parah menunjukkan tanggung jawab di atas kepentingan pribadi."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi TWK sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

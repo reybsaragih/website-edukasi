@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 17 — TIU: Analogi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 17 — TIU: Analogi</h1>
+  <p class="sub">20 soal dari bab Analogi buku Paten. Kunci diverifikasi dengan hitungan sendiri dan pembahasan buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/20</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Bab Analogi (Paten)",
+"q": "LEHER : .... = .... : POHON",
+"o": [
+"Tubuh – Akar",
+"Jari – Elang",
+"Kalung – Buah",
+"Tangan – Rindang",
+"Orang – Pisang"
+],
+"a": 0,
+"e": "Leher adalah bagian dari tubuh, seperti akar adalah bagian dari pohon."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "OPTIMAL : TERTINGGI = ....",
+"o": [
+"Anulir : Penghapusan",
+"Regresi : Maju",
+"Dimensi : Ukuran",
+"Abolisi : Penambahan",
+"Gamang : Tegar"
+],
+"a": 2,
+"e": "Optimal bersinonim dengan tertinggi, seperti dimensi bersinonim dengan ukuran."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "TUKANG : GEDUNG = ....",
+"o": [
+"Materi : Soal",
+"Penyair : Puisi",
+"Tuan : Tuhan",
+"Lagu : Komponis",
+"Makanan : Koki"
+],
+"a": 1,
+"e": "Tukang membangun gedung, seperti penyair membuat puisi (pelaku : hasil karya)."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "FAKTA : FIKSI = ....",
+"o": [
+"Jasmani : Sakit",
+"Jatuh : Cinta",
+"Kacau : Balau",
+"Domestik : Dalam negeri",
+"Jauh : Dekat"
+],
+"a": 4,
+"e": "Fakta dan fiksi berlawanan (antonim), seperti jauh dan dekat."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "AIR : .... = .... : MEMANCAR",
+"o": [
+"Suara – Keras",
+"Rumah – Lampu",
+"Panas – Matahari",
+"Mengalir – Cahaya",
+"Membakar – Api"
+],
+"a": 3,
+"e": "Air mengalir, seperti cahaya memancar."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "KOTA : GEDUNG = DESA : ....",
+"o": [
+"Rumah",
+"Sawah",
+"Kerbau",
+"Balai",
+"Dapur"
+],
+"a": 1,
+"e": "Kota identik dengan banyak gedung, seperti desa identik dengan sawah."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "JENDELA : GORDEN = ....",
+"o": [
+"Pesawat : Terbang",
+"Solar : Mobil",
+"Sepatu : Kulit",
+"Kasur : Sprei",
+"Terminal : Bus"
+],
+"a": 3,
+"e": "Jendela ditutup dengan gorden, seperti kasur ditutup dengan sprei."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": ".... : BUKU = BENANG : ....",
+"o": [
+"Kertas – Pakaian",
+"Wadah – Jarum",
+"Kulit – Kain",
+"Tisu – Kapas",
+"Uang – Koin"
+],
+"a": 0,
+"e": "Kumpulan kertas menjadi buku, seperti kumpulan benang menjadi pakaian."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "TANGAN : GELANG = ....",
+"o": [
+"Sandal : Kaki",
+"Kalung : Leher",
+"Kepala : Topi",
+"Api : Kompor",
+"Cincin : Emas"
+],
+"a": 2,
+"e": "Tangan memakai gelang, seperti kepala memakai topi."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "AIR : MENGUAP = ....",
+"o": [
+"Air : Mengembun",
+"Gas : Menyublim",
+"Salju : Mengkristal",
+"Uap : Membeku",
+"Es : Mencair"
+],
+"a": 4,
+"e": "Air jika dipanaskan menguap, seperti es jika dipanaskan mencair."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "BUAH : .... = .... : BERUANG",
+"o": [
+"Makanan – Binatang",
+"Kerbau – Katak",
+"Mangga – Hewan",
+"Kiwi – Kutub",
+"Tumbuhan – Besar"
+],
+"a": 2,
+"e": "Salah satu jenis buah adalah mangga, seperti salah satu jenis hewan adalah beruang."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "INSINUASI : SINDIRAN = ....",
+"o": [
+"Empiris : Penghancuran",
+"Kapital : Huruf",
+"Pesawat : Terbang",
+"Kawat : Dawai",
+"Embargo : Tuduhan"
+],
+"a": 3,
+"e": "Insinuasi bersinonim dengan sindiran, seperti kawat bersinonim dengan dawai."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": ".... : BAJU = KOMPONIS : ....",
+"o": [
+"Kain – Puisi",
+"Penjahit – Lagu",
+"Benang – Pementasan",
+"Pabrik – Drama",
+"Pekerja – Syair"
+],
+"a": 1,
+"e": "Penjahit menghasilkan baju, seperti komponis menghasilkan lagu."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "ABADI : SEMENTARA = ....",
+"o": [
+"Supervisi : Pengawasan",
+"Abolisi : Penghapusan",
+"Rambang : Acak",
+"Aktual : Terkini",
+"Akrab : Canggung"
+],
+"a": 4,
+"e": "Abadi berlawanan dengan sementara, seperti akrab berlawanan dengan canggung."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "ALMARI : PAKAIAN = ....",
+"o": [
+"Mangkok : Sayur",
+"Nasi : Piring",
+"Kasur : Sprei",
+"Gelas : Kaca",
+"Pesawat : Terbang"
+],
+"a": 0,
+"e": "Almari biasa untuk menaruh pakaian, seperti mangkok untuk menaruh sayur."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "GUNTING : KERTAS = ....",
+"o": [
+"Pisau : Sayuran",
+"Pensil : Buku",
+"Sendok : Nasi",
+"Uang : Transaksi",
+"Sepatu : Alas kaki"
+],
+"a": 0,
+"e": "Gunting memotong kertas, seperti pisau memotong sayuran."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "PADANG : RENDANG = ....",
+"o": [
+"Solo : Gudeg",
+"Semarang : Lumpia",
+"Majalengka : Dodol",
+"Bandung : Ayam Taliwang",
+"Ambon : Bika"
+],
+"a": 1,
+"e": "Rendang makanan khas Padang, seperti lumpia makanan khas Semarang."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "TELLER : BANK = ....",
+"o": [
+"Siswa : Sekolah",
+"Maling : Penjara",
+"Pramuniaga : Toko",
+"Masinis : Kereta",
+"Tuan : Tanah"
+],
+"a": 2,
+"e": "Teller bekerja di bank, seperti pramuniaga bekerja di toko."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "ULAT : KEPOMPONG : KUPU-KUPU = ....",
+"o": [
+"Mei : Juni : Agustus",
+"Murid : Guru : Sekolah",
+"Penjual : Pembeli : Pasar",
+"Senin : Selasa : Kamis",
+"Bayi : Balita : Anak-anak"
+],
+"a": 4,
+"e": "Ulat, kepompong, kupu-kupu adalah tiga tahap metamorfosis yang berurutan, seperti bayi, balita, anak-anak sebagai tahap perkembangan yang berurutan."
+},
+{
+"s": "Bab Analogi (Paten)",
+"q": "SIFAT : BAIK : JAHAT = ....",
+"o": [
+"Jalan : Kaki : Sehat",
+"Nasi : Ungu : Uduk",
+"Anak : Kecil : Lucu",
+"Belok : Kanan : Kiri",
+"Bumbu : Cabai : Bawang"
+],
+"a": 3,
+"e": "Baik dan jahat saling berlawanan, seperti kanan dan kiri pada arah belok."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Analogi sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>

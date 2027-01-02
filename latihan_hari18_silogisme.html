@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Hari 18 — TIU: Silogisme</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f1a;color:#e8e8f0;padding:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}
+.sub{color:#9ca3af;font-size:.85em;text-align:center;margin:4px 0 14px}
+.bar{position:sticky;top:0;background:#0f0f1a;padding:8px 0 10px;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #2d2d44;margin-bottom:12px}
+.pill{background:#1a1a2e;border:1px solid #3d3d5c;border-radius:20px;padding:3px 14px;font-size:.85em}
+.pill b{color:#a78bfa}
+.card{background:#1a1a2e;border:1px solid #2d2d44;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.ok{border-color:#10b981;background:#0d2818}
+.card.no{border-color:#ef4444;background:#2a0f0f}
+.src{font-size:.72em;color:#818cf8;margin-bottom:4px}
+.q{margin-bottom:10px}
+.q b.n{color:#a78bfa;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;background:#252540;border:1px solid #3d3d5c;border-radius:8px;padding:8px 12px;margin-bottom:6px;color:#e8e8f0;font-size:.9em;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){background:#312e81;border-color:#7c3aed}
+.opt:disabled{cursor:default}
+.opt .l{font-weight:700;color:#a78bfa;margin-right:6px}
+.opt.right{background:#065f46;border-color:#10b981;color:#6ee7b7;font-weight:600}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fca5a5}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.85em}
+.fb.show{display:block}
+.fb.ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+.fb.no{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.res{display:none;text-align:center;background:linear-gradient(135deg,#1a1a2e,#0f0c29);border:2px solid #7c3aed;border-radius:16px;padding:22px;margin-top:16px}
+.res.show{display:block}
+.big{font-size:2.6em;font-weight:700;color:#a78bfa}
+.res p{color:#c4b5fd;margin:6px 0}
+.rev{text-align:left;font-size:.85em;margin:12px 0;color:#fca5a5}
+button.again{background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;border:0;border-radius:10px;padding:10px 26px;font-weight:700;cursor:pointer;font-size:.95em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Latihan Hari 18 — TIU: Silogisme</h1>
+  <p class="sub">16 soal dari bab Silogisme buku Paten. Kunci diverifikasi dengan hitungan sendiri dan pembahasan buku.</p>
+  <div class="bar">
+    <div class="pill">Dijawab <b id="d">0</b>/16</div>
+    <div class="pill">Benar <b id="c">0</b></div>
+    <div class="pill">Salah <b id="w">0</b></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="res" id="res">
+    <div class="big" id="big"></div>
+    <p id="msg"></p>
+    <div class="rev" id="rev"></div>
+    <button class="again" onclick="start()">Ulangi</button>
+  </div>
+</div>
+<script>
+const Q=[
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Untuk mengikuti kegiatan belajar mengajar saat pandemi Covid-19 di sekolah A, para siswa harus mengenakan masker dan face shield. Hari ini Ari mengenakan masker namun tidak mengenakan face shield. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Ari boleh mengikuti kegiatan belajar mengajar di sekolah A, meskipun tidak mengenakan face shield",
+"Ari bukan murid yang mengikuti kegiatan belajar mengajar di sekolah A",
+"Ari adalah guru yang mengikuti kegiatan belajar mengajar di sekolah A",
+"Ari tidak boleh mengikuti kegiatan belajar mengajar di sekolah A karena tidak mengenakan face shield",
+"Ari tidak mengenakan face shield, berarti Ari tidak sedang mengikuti kegiatan belajar mengajar di sekolah A, meskipun mengenakan masker"
+],
+"a": 4,
+"e": "Pada silogisme alternatif dengan kata hubung \"dan\" kedua syarat harus terpenuhi; karena face shield tidak dikenakan, Ari tidak sedang mengikuti kegiatan belajar mengajar di sekolah A."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Di beberapa daerah terjadi kenaikan harga cabai rawit dikarenakan banyaknya petani yang gagal panen. Banyaknya petani yang gagal panen ini dikarenakan curah hujan yang tinggi sehingga cabai rawit hasil panen membusuk. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Di beberapa daerah banyak cabai rawit yang busuk dikarenakan curah hujan yang tinggi",
+"Di beberapa daerah kenaikan harga cabai rawit disebabkan karena banyak cabai yang membusuk",
+"Di beberapa daerah terjadi kenaikan harga cabai rawit dikarenakan curah hujan yang tinggi sehingga cabai hasil panen membusuk",
+"Karena cabai rawit hasil panen banyak yang membusuk, maka banyak petani yang gagal panen",
+"Dikarenakan curah hujan yang tinggi sehingga cabai rawit hasil panen membusuk maka banyak petani yang gagal panen"
+],
+"a": 2,
+"e": "Dengan silogisme kategorik diperoleh kesimpulan: harga cabai rawit naik karena curah hujan tinggi sehingga cabai hasil panen membusuk."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Ibu selalu memasak di dapur kecuali ketika beliau sedang sakit. Hari ini Ibu sedang sakit. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Hari kemarin Ibu memasak di dapur karena tidak sakit",
+"Hari ini Ayah yang menggantikan Ibu memasak di dapur dikarenakan Ibu sedang sakit",
+"Hari ini kami membeli makanan di warung karena Ibu tidak memasak dikarenakan Ibu sedang sakit",
+"Hari ini Ibu tidak memasak di dapur",
+"Hari kemarin Ibu tidak sakit sehingga masih dapat memasak di dapur"
+],
+"a": 3,
+"e": "Dengan silogisme hipotesis, kesimpulannya hari ini Ibu tidak memasak di dapur. Opsi lain menambahkan informasi yang tidak ada pada premis."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Ada warga yang menerima bantuan tunai dari pemerintah saat pandemi Covid-19. Bantuan tunai tersebut hanya diperuntukkan bagi kalangan warga yang taraf hidupnya masih pra-sejahtera saja. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Ada warga yang taraf hidupnya masih pra-sejahtera namun tidak menerima bantuan tunai dari pemerintah saat pandemi Covid-19",
+"Ada warga yang taraf hidupnya masih pra-sejahtera",
+"Pemerintah memberikan bantuan tunai saat pandemi Covid-19 untuk semua warga",
+"Pemerintah hanya memberikan bantuan tunai saat pandemi Covid-19 untuk warga yang taraf hidupnya masih pra-sejahtera",
+"Ada warga yang taraf hidupnya bukan pra-sejahtera namun menerima bantuan tunai dari pemerintah saat pandemi Covid-19"
+],
+"a": 1,
+"e": "Bantuan hanya untuk warga pra-sejahtera dan ada warga yang menerimanya, sehingga ada warga yang taraf hidupnya masih pra-sejahtera."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Untuk dinyatakan lolos dalam seleksi CPNS seseorang harus lolos dalam Seleksi Kompetensi Dasar (SKD) dan Seleksi Kompetensi Bidang (SKB). Ani lolos dalam SKD dan lolos SKB. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Ani dinyatakan lolos dalam seleksi CPNS",
+"Ani tetap dinyatakan lolos dalam seleksi CPNS walaupun tidak lolos SKB",
+"Ani diharapkan dapat dinyatakan lolos dalam seleksi CPNS karena lolos semua seleksi",
+"Ani dinyatakan tidak lolos dalam seleksi CPNS karena hanya lolos SKD saja",
+"Ani dinyatakan tidak lolos dalam seleksi CPNS karena tidak lolos SKB"
+],
+"a": 0,
+"e": "Pada silogisme alternatif semua syarat harus terpenuhi. Ani memenuhi kedua syarat sehingga dinyatakan lolos."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua siswa kelas X pandai dalam mata pelajaran Matematika. Semua siswa kelas X yang menduduki rangking 1 hingga 3 harus mengikuti lomba cerdas tangkas tingkat kota. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Sebagian siswa kelas X yang menduduki rangking 1 hingga 3 harus mengikuti lomba cerdas tangkas tingkat kota",
+"Semua siswa kelas X yang menduduki rangking 1 hingga 3 pandai dalam mata pelajaran Matematika dan harus mengikuti lomba cerdas tangkas tingkat kota",
+"Sebagian siswa kelas X yang menduduki rangking 1 hingga 3 pandai dalam mata pelajaran Matematika dan harus mengikuti lomba cerdas tangkas tingkat kota",
+"Semua siswa kelas X yang menduduki rangking 1 hingga 3 pandai dalam mata pelajaran Matematika",
+"Sebagian siswa kelas X yang menduduki rangking 1 hingga 3 pandai dalam mata pelajaran Matematika"
+],
+"a": 1,
+"e": "Kedua premis bersubjek sama (semua siswa kelas X), sehingga dihubungkan dengan kata \"dan\"."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua calon ketua OSIS wajib mengikuti tes seleksi. Sebagian calon ketua OSIS adalah juara kelas. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Sebagian yang ketua OSIS adalah juara kelas",
+"Sebagian siswa yang mengikuti seleksi calon ketua OSIS tidak berangkat",
+"Sebagian juara kelas tidak berangkat seleksi ketua OSIS",
+"Sebagian juara kelas tidak berminat mengikuti seleksi calon ketua OSIS",
+"Sebagian yang mengikuti seleksi ketua OSIS adalah juara kelas"
+],
+"a": 4,
+"e": "Semua calon wajib mengikuti seleksi dan sebagian calon adalah juara kelas, maka sebagian yang mengikuti seleksi adalah juara kelas."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua penyanyi mempunyai suara yang merdu. Sebagian artis adalah penyanyi. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Sebagian artis mempunyai suara yang merdu",
+"Sebagian penyanyi tidak bisa menjadi artis",
+"Sebagian artis adalah tidak bisa menjadi penyanyi",
+"Sebagian artis tidak mau menjadi penyanyi karena suaranya tidak merdu",
+"Sebagian penyanyi mempunyai suara yang tidak merdu"
+],
+"a": 0,
+"e": "Sebagian artis adalah penyanyi dan semua penyanyi bersuara merdu, maka sebagian artis bersuara merdu."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua ikan hidup di dalam air. Sebagian hewan adalah ikan. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Sebagian hewan adalah bukan ikan",
+"Sebagian ikan yang hidup dalam air adalah hewan",
+"Sebagian hewan hidup di dalam air",
+"Sebagian ikan adalah hewan",
+"Sebagian yang hidup dalam air adalah ikan, dan sebagian lagi bukan ikan"
+],
+"a": 2,
+"e": "Sebagian hewan adalah ikan dan semua ikan hidup di air, maka sebagian hewan hidup di dalam air."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Direktur meminta semua pegawai menyerahkan laporan kegiatan di setiap akhir bulan. Jika laporan kegiatan telah diserahkan, di awal bulan gaji semua pegawai dibayarkan. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Jika gaji tidak ada, kegiatan tidak dapat dilaksanakan",
+"Jika gaji kegiatan dibayarkan, direktur dapat menugaskan semua pegawai membuat laporan",
+"Gaji semua direktur tidak dibayarkan, berarti kegiatan belum dilaksanakan",
+"Jika semua pegawai membuat laporan kegiatan, maka awal bulan gaji semua pegawai dibayarkan",
+"Laporan kegiatan belum diserahkan berarti gaji direktur tidak bisa dibayarkan"
+],
+"a": 3,
+"e": "Dengan silogisme hipotesis: jika semua pegawai membuat laporan kegiatan, maka gaji semua pegawai dibayarkan di awal bulan."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Hobi yang menyenangkan tidak selalu menghabiskan banyak uang. Bagi sebagian orang, memancing di sungai merupakan hobi yang menyenangkan. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Banyak jenis hobi yang menghabiskan banyak uang",
+"Tidak semua orang mempunyai hobi memancing di sungai",
+"Hobi yang menyenangkan dan tidak menghabiskan banyak uang bagi sebagian orang adalah memancing",
+"Banyak orang yang memancing di sungai namun menghabiskan banyak uang",
+"Banyak orang yang hobi memancing di sungai karena tidak menghabiskan banyak uang"
+],
+"a": 2,
+"e": "Gabungan kedua premis: hobi menyenangkan yang tidak menghabiskan banyak uang bagi sebagian orang adalah memancing."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Sebuah gedung mempunyai 6 lantai. Lantai dua atau lebih dilengkapi dengan fasilitas lift. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Untuk turun menuju lantai satu digunakan eskalator",
+"Di gedung tersebut semua lantai mempunyai fasilitas masing-masing",
+"Di lantai dua terdapat tangga darurat",
+"Fasilitas lift tidak ada di lantai satu",
+"Di lantai satu hanya ada tangga manual saja"
+],
+"a": 3,
+"e": "Lift hanya ada di lantai dua ke atas, berarti lift tidak ada di lantai satu."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Telepon seluler milik Andi lebih baru daripada milik Boni. Telepon seluler yang lebih baru pasti lebih canggih dan lebih mahal harganya. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Telepon seluler milik Boni tidak lebih canggih dan tidak lebih mahal harganya",
+"Telepon seluler milik Boni tidak lebih canggih namun lebih mahal harganya",
+"Telepon seluler milik Boni lebih canggih namun tidak lebih mahal harganya",
+"Telepon seluler milik Andi tidak lebih canggih dan tidak lebih mahal harganya",
+"Telepon seluler milik Andi tidak lebih canggih namun lebih mahal harganya"
+],
+"a": 0,
+"e": "Ponsel Andi pasti lebih canggih dan lebih mahal, berarti ponsel Boni tidak lebih canggih dan tidak lebih mahal."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua buah yang sudah matang pasti segar dan berbau harum. Ranti makan makanan yang segar namun tidak berbau harum. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Ranti makan belum matang tapi segar",
+"Ranti makan buah yang sudah matang namun tidak berbau harum",
+"Ranti makan buah yang belum matang namun berbau harum",
+"Ranti makan buah yang sudah matang namun tidak segar",
+"Ranti makan makanan yang bukan buah matang, meskipun segar"
+],
+"a": 4,
+"e": "Syarat buah matang adalah segar dan harum. Yang dimakan Ranti tidak harum sehingga bukan buah matang, meskipun segar."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Semua pelajar membawa buku pelajaran ke sekolah. Beberapa yang hadir ke sekolah tidak membawa buku pelajaran. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Semua pelajar tidak membawa buku pelajaran saat hadir ke sekolah",
+"Beberapa yang hadir ke sekolah adalah bukan pelajar",
+"Beberapa yang membawa buku pelajaran saat hadir ke sekolah adalah bukan pelajar",
+"Semua yang membawa buku pelajaran adalah pelajar",
+"Beberapa yang hadir ke sekolah juga membawa buku pelajaran"
+],
+"a": 1,
+"e": "Semua pelajar membawa buku, padahal ada yang hadir tanpa buku, berarti beberapa yang hadir bukan pelajar."
+},
+{
+"s": "Bab Silogisme (Paten)",
+"q": "Jika Andin rajin belajar, maka ia bisa mengerjakan soal matematika yang sulit. Bila Andin bisa mengerjakan soal matematika yang sulit, maka Andin bisa menjadi juara kelas. Hari ini Andin bisa mengerjakan soal matematika yang sulit. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+"o": [
+"Andin dapat mengerjakan soal yang sulit",
+"Andin rajin belajar matematika agar dapat mengerjakan soal yang sulit",
+"Andin belajar rajin agar menjadi juara kelas",
+"Andin bisa menjadi juara kelas",
+"Andin menyukai belajar mengerjakan soal matematika yang sulit"
+],
+"a": 3,
+"e": "Bisa mengerjakan soal sulit mengantarkan Andin menjadi juara kelas, sehingga kesimpulannya Andin bisa menjadi juara kelas."
+}
+];
+const L="ABCDE";let st,ok,no;
+function start(){
+  st={};ok=0;no=0;
+  const z=document.getElementById('quiz');z.innerHTML='';
+  Q.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='card';c.id='c'+i;
+    c.innerHTML='<div class="src">'+x.s+'</div><div class="q"><b class="n">'+(i+1)+'.</b>'+x.q+'</div>'+
+      x.o.map((t,j)=>'<button class="opt" id="o'+i+'_'+j+'" onclick="pick('+i+','+j+')"><span class="l">'+L[j]+'.</span>'+t+'</button>').join('')+
+      '<div class="fb" id="f'+i+'"></div>';
+    z.appendChild(c);
+  });
+  document.getElementById('res').classList.remove('show');upd();window.scrollTo(0,0);
+}
+function pick(i,j){
+  if(st[i]!==undefined)return;st[i]=j;const x=Q[i];
+  for(let k=0;k<x.o.length;k++)document.getElementById('o'+i+'_'+k).disabled=true;
+  const good=j===x.a,f=document.getElementById('f'+i),c=document.getElementById('c'+i);
+  document.getElementById('o'+i+'_'+x.a).classList.add('right');
+  if(!good)document.getElementById('o'+i+'_'+j).classList.add('wrong');
+  c.classList.add(good?'ok':'no');
+  f.className='fb show '+(good?'ok':'no');
+  f.textContent=(good?'Benar. ':'Kurang tepat. Jawaban: '+L[x.a]+'. ')+x.e;
+  good?ok++:no++;upd();
+  if(ok+no===Q.length)done();
+}
+function upd(){
+  document.getElementById('d').textContent=ok+no;
+  document.getElementById('c').textContent=ok;
+  document.getElementById('w').textContent=no;
+}
+function done(){
+  const p=Math.round(ok/Q.length*100);
+  document.getElementById('big').textContent=ok+'/'+Q.length;
+  document.getElementById('msg').textContent=p+'% — '+(p>=80?'Materi Silogisme sudah kuat.':p>=60?'Cukup, ulangi bagian yang salah di teori.':'Baca ulang teorinya, lalu coba lagi.');
+  const bad=Q.map((x,i)=>st[i]!==x.a?'• No. '+(i+1)+' ('+x.s+')':null).filter(Boolean);
+  document.getElementById('rev').innerHTML=bad.length?'<b>Perlu diulang:</b><br>'+bad.join('<br>'):'';
+  const r=document.getElementById('res');r.classList.add('show');r.scrollIntoView({behavior:'smooth'});
+}
+start();
+</script>
+</body>
+</html>
